@@ -33,6 +33,8 @@ Every tool listed:
 
 The **Status** column shows licence, GitHub stars, month of the last commit, and **AI** where the tool has built-in AI features. It is refreshed automatically every week by `scripts/build.py`.
 
+**Worked example:** [which of these tools a new field-service business can actually use](docs/USE-CASES-FIELD-SERVICE.md): run the business on them, build them into a product, or only learn from them, and why the licence decides.
+
 ## Workflow automation engines
 
 The glue: connect your apps, schedule jobs, add AI steps. Start here if you want to automate across tools.
