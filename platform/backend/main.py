@@ -1,0 +1,152 @@
+"""SME Automation API: first vertical slice.
+
+Candidate -> employee -> payroll, and deal -> invoice, on canonical records
+with an audit event for every state change. SQLite locally, PostgreSQL in
+production via DATABASE_URL.
+"""
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from sqlalchemy import Column, DateTime, Float, Integer, String, create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./sme.db")
+engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {})
+Session = sessionmaker(bind=engine)
+Base = declarative_base()
+
+
+class Record(Base):
+    """One canonical record table for the first slice.
+
+    Objects: candidate, employee, company, deal, campaign, invoice,
+    inventory, work. Custom attributes live in `detail` until each object
+    earns its own table. company_id is tenancy from day one.
+    """
+    __tablename__ = "records"
+    id = Column(Integer, primary_key=True)
+    company_id = Column(Integer, default=1, index=True)
+    object_type = Column(String, index=True)
+    name = Column(String)
+    status = Column(String, default="Open")
+    detail = Column(String, default="")
+    amount = Column(Float, default=0)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class AuditEvent(Base):
+    __tablename__ = "audit_events"
+    id = Column(Integer, primary_key=True)
+    company_id = Column(Integer, default=1, index=True)
+    actor = Column(String, default="owner")
+    action = Column(String)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+Base.metadata.create_all(engine)
+app = FastAPI(title="SME Automation API", version="0.1.0")
+
+
+class RecordIn(BaseModel):
+    name: str
+    status: str = "Open"
+    detail: str = ""
+    amount: float = 0
+
+
+def audit(db, action):
+    db.add(AuditEvent(action=action))
+
+
+def singular(object_type):
+    return {"companies": "company"}.get(object_type, object_type.rstrip("s"))
+
+
+def serialize(r):
+    return {"id": r.id, "object_type": r.object_type, "name": r.name,
+            "status": r.status, "detail": r.detail, "amount": r.amount}
+
+
+@app.get("/health")
+def health():
+    return {"ok": True, "service": "sme-automation-api"}
+
+
+@app.get("/")
+def home():
+    index = Path(__file__).resolve().parents[2] / "app" / "index.html"
+    return FileResponse(index) if index.exists() else {"service": "SME Automation API", "docs": "/docs"}
+
+
+@app.get("/api/audit")
+def audit_log():
+    with Session() as db:
+        rows = db.query(AuditEvent).order_by(AuditEvent.id.desc()).limit(100).all()
+        return [{"id": r.id, "actor": r.actor, "action": r.action,
+                 "created_at": r.created_at.isoformat()} for r in rows]
+
+
+@app.get("/api/{object_type}")
+def list_records(object_type: str):
+    with Session() as db:
+        rows = db.query(Record).filter_by(object_type=singular(object_type)).order_by(Record.id.desc()).all()
+        return [serialize(r) for r in rows]
+
+
+@app.post("/api/{object_type}", status_code=201)
+def create_record(object_type: str, body: RecordIn):
+    with Session() as db:
+        r = Record(object_type=singular(object_type), **body.model_dump())
+        db.add(r)
+        audit(db, f"{object_type} created: {body.name}")
+        db.commit()
+        return serialize(r)
+
+
+@app.post("/api/candidates/{record_id}/hire")
+def hire_candidate(record_id: int):
+    with Session() as db:
+        c = db.get(Record, record_id)
+        if not c or c.object_type != "candidate":
+            raise HTTPException(404, "candidate not found")
+        c.status = "Hired"
+        employee = Record(object_type="employee", name=c.name, status="Onboarding",
+                          detail=c.detail, amount=65000)
+        work = Record(object_type="work", name=f"Onboard {c.name}", status="Open", detail="HR")
+        db.add_all([employee, work])
+        audit(db, f"Candidate hired, employee and onboarding created: {c.name}")
+        db.commit()
+        return {"candidate": serialize(c), "employee": serialize(employee), "work": serialize(work)}
+
+
+@app.post("/api/deals/{record_id}/win")
+def win_deal(record_id: int):
+    with Session() as db:
+        d = db.get(Record, record_id)
+        if not d or d.object_type != "deal":
+            raise HTTPException(404, "deal not found")
+        d.status = "Won"
+        invoice = Record(object_type="invoice", name=f"Invoice for {d.name}",
+                         status="Sent", detail=d.detail, amount=d.amount)
+        db.add(invoice)
+        audit(db, f"Deal won, invoice created: {d.name}")
+        db.commit()
+        return {"deal": serialize(d), "invoice": serialize(invoice)}
+
+
+@app.get("/api/payroll/run")
+def payroll_run():
+    with Session() as db:
+        employees = db.query(Record).filter_by(object_type="employee").all()
+        gross = sum(e.amount / 24 for e in employees)
+        deductions = gross * 0.22
+        return {"employees": len(employees), "gross": round(gross, 2),
+                "estimated_deductions": round(deductions, 2),
+                "net": round(gross - deductions, 2),
+                "note": "Estimate only. Country tax filing is a later regulated step."}
+
+
