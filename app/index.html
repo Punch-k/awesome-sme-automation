@@ -1,243 +1,304 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SME Automation — Unified Company Application</title>
-<meta name="description" content="One standing application for a general company: candidate selection to payroll, marketing, sales, finance, operations, admin and audit.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SME Automation</title>
 <style>
-:root{--bg:#0b0b0d;--panel:#141419;--panel2:#1b1b22;--line:#2a2a34;--text:#f4f1e8;--muted:#a7a29a;--gold:#c9a227;--gold2:#e6c65c;--green:#3fb97c;--red:#e05d5d;--blue:#6aa8ff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-a{color:var(--gold2)}button,input,select{font:inherit}
-.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-aside{border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;background:#0e0e11}
-.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}
-.tag{color:var(--muted);font-size:12px;line-height:1.5;margin:6px 0 18px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:9px 10px;border-radius:8px;cursor:pointer}
-nav button:hover,nav button.active{background:var(--panel2);color:var(--gold2)}
-.navgroup{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin:16px 10px 6px}
-main{padding:26px;max-width:1240px;width:100%;margin:0 auto}
-.top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
-h1{font-size:28px;margin:0}h2{font-size:19px;margin:24px 0 10px}h3{margin:0 0 6px;font-size:15px}
-.sub{color:var(--muted);margin-top:5px;line-height:1.5;max-width:820px}
-.search{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;min-width:240px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.kpi{font-size:30px;font-weight:800}.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-.pill{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted)}
-.pill.gold{color:#111;background:var(--gold);border-color:var(--gold);font-weight:700}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.btn{background:var(--gold);color:#111;border:0;border-radius:9px;padding:8px 12px;font-weight:750;cursor:pointer}
-.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.btn.small{padding:5px 9px;font-size:13px}
-.form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.form input,.form select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 11px}
-.pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:150px}
-.record{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
-.muted{color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}
-.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.flow span{background:var(--panel2);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
-.notice{border:1px solid #554713;background:#1d190b;border-radius:12px;padding:14px;line-height:1.55}
-@media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}main{padding:18px}}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#171717;background:#fff;font-size:14px}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* sidebar */
+.side{border-right:1px solid #e8e8e8;background:#fbfbfb;padding:14px 10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto}
+.ws{display:flex;align-items:center;gap:9px;padding:6px 8px 14px;font-weight:650}
+.logo{width:26px;height:26px;border-radius:7px;background:#171717;color:#f5c518;display:grid;place-items:center;font-weight:800}
+.searchbtn{width:100%;text-align:left;border:1px solid #e3e3e3;background:#fff;border-radius:8px;padding:7px 9px;color:#777;display:flex;justify-content:space-between}
+kbd{border:1px solid #ddd;border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:11px;background:#fafafa}
+.group{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a9a;margin:16px 8px 5px;font-weight:650}
+.nav{width:100%;display:flex;align-items:center;gap:9px;border:0;background:none;padding:7px 8px;border-radius:7px;color:#333;text-align:left}
+.nav:hover{background:#f0f0f0}.nav.active{background:#ededed;font-weight:650}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.count{margin-left:auto;color:#999;font-size:12px}
+.sidefoot{margin-top:auto;border-top:1px solid #e8e8e8;padding-top:10px;color:#777;font-size:12px;line-height:1.5}
+/* main */
+main{min-width:0}
+.top{height:52px;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;gap:12px;padding:0 20px;position:sticky;top:0;background:#fff;z-index:5}
+.crumb{color:#888}.crumb b{color:#171717}
+.topright{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{border:1px solid #ddd;background:#fff;border-radius:8px;padding:7px 12px;font-weight:600}
+.btn.primary{background:#171717;color:#fff;border-color:#171717}.btn:hover{filter:brightness(.97)}
+.avatar{width:28px;height:28px;border-radius:50%;background:#f5c518;display:grid;place-items:center;font-weight:750;font-size:12px}
+.page{padding:22px 26px 40px;max-width:1320px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:#777;margin-bottom:18px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #e8e8e8;margin-bottom:0}
+.tab{border:0;background:none;padding:8px 12px;color:#666;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.active{color:#171717;font-weight:650;border-color:#171717}
+.toolbar{display:flex;gap:8px;align-items:center;padding:12px 0;flex-wrap:wrap}
+.toolbar input,.toolbar select{border:1px solid #ddd;border-radius:8px;padding:7px 10px;background:#fff}
+table{width:100%;border-collapse:collapse;border:1px solid #e8e8e8;border-radius:10px;overflow:hidden}
+th{text-align:left;font-size:12px;color:#888;font-weight:600;padding:9px 12px;background:#fbfbfb;border-bottom:1px solid #e8e8e8}
+td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+tr.row{cursor:pointer}tr.row:hover td{background:#fafafa}
+.person{display:flex;align-items:center;gap:9px;font-weight:600}
+.chip{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:750;color:#fff;flex:none}
+.pill{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#f1f1f1;color:#555}
+.pill.green{background:#e5f5ec;color:#14713f}.pill.amber{background:#fdf0d5;color:#8a5a00}.pill.red{background:#fde8e8;color:#a11}.pill.blue{background:#e6efff;color:#1d4fb8}.pill.purple{background:#efe7fd;color:#5b2ea6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border:1px solid #e8e8e8;border-radius:12px;padding:16px;background:#fff}
+.card h3{margin:0 0 4px;font-size:14px}.muted{color:#888}.big{font-size:26px;font-weight:750;letter-spacing:-.02em}
+.bar{height:7px;background:#f0f0f0;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:#171717}
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+.col{background:#fbfbfb;border:1px solid #e8e8e8;border-radius:12px;padding:10px}
+.col h3{font-size:13px;margin:2px 2px 10px;color:#555}
+.kcard{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:11px;margin-bottom:9px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.kcard:hover{border-color:#ccc}
+/* drawer */
+.drawer{position:fixed;top:0;right:0;width:min(430px,94vw);height:100vh;background:#fff;border-left:1px solid #e5e5e5;box-shadow:-18px 0 40px rgba(0,0,0,.08);z-index:20;padding:20px;overflow:auto;display:none}
+.drawer.open{display:block}
+.field{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #f2f2f2}
+.field span{color:#888}
+.timeline{border-left:2px solid #eee;margin-left:5px;padding-left:16px}.timeline div{margin:12px 0;position:relative}
+.timeline div:before{content:"";position:absolute;left:-21px;top:5px;width:8px;height:8px;border-radius:50%;background:#f5c518;border:2px solid #fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center;z-index:30}.modal.open{display:grid}
+.sheet{background:#fff;border-radius:14px;padding:20px;width:min(440px,92vw)}
+.sheet label{display:block;color:#666;font-size:12px;margin:12px 0 4px}.sheet input,.sheet select{width:100%;border:1px solid #ddd;border-radius:8px;padding:9px}
+.palette{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;place-items:start center;padding-top:12vh;z-index:40}.palette.open{display:grid}
+.pbox{background:#fff;width:min(560px,92vw);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.pbox input{width:100%;border:0;padding:16px;font-size:16px;outline:none}
+.pitem{padding:11px 16px;border-top:1px solid #f0f0f0;cursor:pointer}.pitem:hover{background:#fafafa}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.page{padding:18px}}
+</style></head>
 <body>
-<div class="layout">
-<aside>
-  <div class="brand">SME <span>Automation</span></div>
-  <div class="tag">One standing application for a general company.<br>Candidate selection to payroll, marketing, sales, finance, operations, admin and audit.</div>
-  <nav id="nav"></nav>
-  <div class="navgroup">Project</div>
-  <nav>
-    <button onclick="location.href='../docs/BUSINESS-MAP.md'">Business map</button>
-    <button onclick="location.href='../docs/PLAN.md'">Foundation plan</button>
-    <button onclick="location.href='../README.md'">Open-source catalog</button>
-    <button onclick="resetDemo()">Reset demo data</button>
-  </nav>
-</aside>
-<main>
-  <div class="top">
-    <div><h1 id="title">Company home</h1><div class="sub" id="subtitle"></div></div>
-    <input class="search" id="search" placeholder="Search people, companies, records…" oninput="render()">
+<div class="app">
+ <aside class="side">
+  <div class="ws"><div class="logo">S</div><div>Demo Company<div class="muted" style="font-weight:400;font-size:12px">SME Automation workspace</div></div></div>
+  <button class="searchbtn" onclick="openPalette()"><span>Search or jump to…</span><kbd>⌘K</kbd></button>
+  <div id="nav"></div>
+  <div class="sidefoot">One data model for the whole company.<br>Open-source modules behind each function.<br><a href="../docs/BUSINESS-MAP.md">Business map</a> · <a href="../README.md">Catalog</a></div>
+ </aside>
+ <main>
+  <div class="top"><div class="crumb" id="crumb"></div>
+   <div class="topright"><button class="btn" onclick="openPalette()">Ask / Search</button><button class="btn primary" onclick="openNew()">+ New record</button><div class="avatar">PK</div></div>
   </div>
-  <div id="app"></div>
-</main>
+  <div class="page" id="page"></div>
+ </main>
 </div>
+
+<div class="drawer" id="drawer"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="palette" id="palette" onclick="if(event.target===this)closePalette()"><div class="pbox">
+ <input id="pinput" placeholder="Search people, companies, candidates, invoices…" oninput="paletteResults()">
+ <div id="presults"></div>
+</div></div>
+
 <script>
-const seed = {
-  company:{name:"Demo Company Inc.",country:"Canada",currency:"CAD"},
-  candidates:[
-    {id:1,name:"Aisha Khan",role:"Operations Coordinator",stage:"Interview",score:86},
-    {id:2,name:"Marco Silva",role:"Sales Representative",stage:"Screening",score:78},
-    {id:3,name:"Emily Chen",role:"Bookkeeper",stage:"Offer",score:91},
-    {id:4,name:"Jordan Lee",role:"Service Technician",stage:"Applied",score:72}
-  ],
-  employees:[
-    {id:1,name:"Priya Nair",role:"Operations Manager",salary:92000,status:"Active"},
-    {id:2,name:"Tom Becker",role:"Service Technician",salary:68000,status:"Active"},
-    {id:3,name:"Sara Ali",role:"Marketing Specialist",salary:64000,status:"Onboarding"}
-  ],
-  deals:[
-    {id:1,company:"Northgate Logistics",value:48000,stage:"Proposal"},
-    {id:2,company:"Harbor Retail Group",value:26000,stage:"Discovery"},
-    {id:3,company:"BluePeak Clinics",value:73500,stage:"Negotiation"}
-  ],
-  campaigns:[
-    {id:1,name:"Spring service reminder",channel:"Email",leads:124,status:"Live"},
-    {id:2,name:"Fleet cost guide",channel:"Website",leads:58,status:"Draft"}
-  ],
-  invoices:[
-    {id:1001,customer:"Northgate Logistics",amount:12400,status:"Paid"},
-    {id:1002,customer:"Harbor Retail Group",amount:6800,status:"Sent"},
-    {id:1003,customer:"BluePeak Clinics",amount:15900,status:"Overdue"}
-  ],
-  inventory:[
-    {id:1,item:"Brake service kit",stock:42,reorder:20},
-    {id:2,item:"All-season tire 235/55R19",stock:9,reorder:16},
-    {id:3,item:"Oil filter pack",stock:120,reorder:40}
-  ],
-  workOrders:[
-    {id:1,title:"Preventive maintenance — Unit 14",owner:"Tom Becker",status:"Open"},
-    {id:2,title:"Yard inspection — Northgate",owner:"Priya Nair",status:"Scheduled"}
-  ],
-  tasks:[
-    {id:1,title:"Approve payroll run",owner:"Owner",status:"Open"},
-    {id:2,title:"Review overdue invoice",owner:"Bookkeeper",status:"Open"}
-  ],
-  audit:[
-    {at:"2026-12-26 09:00",actor:"System",action:"Demo workspace created"},
-    {at:"2026-12-26 09:05",actor:"Owner",action:"Business functions mapped: People, Marketing, Sales, Finance, Operations, Admin, Technology, Data/AI"}
-  ],
-  payroll:{status:"Draft",period:"Dec 16–31, 2026"}
+const COLORS=["#6d5df6","#0e9f6e","#e67700","#1971c2","#c2255c","#2b8a3e","#7048e8"];
+const seed={
+ candidates:[
+  {id:"c1",name:"Aisha Khan",role:"Operations Coordinator",stage:"Interview",score:86,source:"Referral",owner:"Priya Nair"},
+  {id:"c2",name:"Marco Silva",role:"Sales Representative",stage:"Screening",score:78,source:"LinkedIn",owner:"Owner"},
+  {id:"c3",name:"Emily Chen",role:"Bookkeeper",stage:"Offer",score:91,source:"Indeed",owner:"Priya Nair"},
+  {id:"c4",name:"Jordan Lee",role:"Service Technician",stage:"Applied",score:72,source:"Careers page",owner:"Tom Becker"}],
+ employees:[
+  {id:"e1",name:"Priya Nair",role:"Operations Manager",dept:"Operations",salary:92000,status:"Active"},
+  {id:"e2",name:"Tom Becker",role:"Service Technician",dept:"Operations",salary:68000,status:"Active"},
+  {id:"e3",name:"Sara Ali",role:"Marketing Specialist",dept:"Marketing",salary:64000,status:"Onboarding"}],
+ companies:[
+  {id:"co1",name:"Northgate Logistics",industry:"Logistics",owner:"Owner",health:"Healthy"},
+  {id:"co2",name:"Harbor Retail Group",industry:"Retail",owner:"Marco Silva",health:"At risk"},
+  {id:"co3",name:"BluePeak Clinics",industry:"Healthcare",owner:"Owner",health:"Healthy"}],
+ deals:[
+  {id:"d1",name:"Northgate — annual service contract",company:"Northgate Logistics",value:48000,stage:"Proposal",close:"Jan 18"},
+  {id:"d2",name:"Harbor — POS rollout",company:"Harbor Retail Group",value:26000,stage:"Discovery",close:"Feb 02"},
+  {id:"d3",name:"BluePeak — maintenance program",company:"BluePeak Clinics",value:73500,stage:"Negotiation",close:"Jan 27"}],
+ campaigns:[
+  {id:"m1",name:"Spring service reminder",channel:"Email",leads:124,converted:31,status:"Live"},
+  {id:"m2",name:"Fleet cost guide",channel:"Website",leads:58,converted:9,status:"Draft"}],
+ invoices:[
+  {id:"i1001",name:"Invoice #1001",customer:"Northgate Logistics",amount:12400,status:"Paid",due:"Dec 10"},
+  {id:"i1002",name:"Invoice #1002",customer:"Harbor Retail Group",amount:6800,status:"Sent",due:"Jan 05"},
+  {id:"i1003",name:"Invoice #1003",customer:"BluePeak Clinics",amount:15900,status:"Overdue",due:"Dec 18"}],
+ inventory:[
+  {id:"s1",name:"Brake service kit",stock:42,reorder:20,location:"Main warehouse"},
+  {id:"s2",name:"All-season tire 235/55R19",stock:9,reorder:16,location:"Main warehouse"},
+  {id:"s3",name:"Oil filter pack",stock:120,reorder:40,location:"Service bay"}],
+ work:[
+  {id:"w1",name:"Preventive maintenance — Unit 14",owner:"Tom Becker",status:"Open",due:"Dec 29"},
+  {id:"w2",name:"Yard inspection — Northgate",owner:"Priya Nair",status:"Scheduled",due:"Jan 03"},
+  {id:"w3",name:"Approve payroll run",owner:"Owner",status:"Open",due:"Dec 31"}],
+ audit:[
+  {at:"Today 09:12",text:"Workflow ran: overdue invoice reminder sent to BluePeak Clinics"},
+  {at:"Today 08:40",text:"Candidate Emily Chen moved to Offer by Priya Nair"},
+  {at:"Yesterday",text:"Payroll draft created for Dec 16–31 from employee records"}],
+ payroll:{period:"Dec 16–31, 2026",status:"Draft"}
 };
-let db = JSON.parse(localStorage.getItem("sme-automation-demo") || "null") || structuredClone(seed);
-let view = "home";
-const views = [
- ["home","Company home","Everything important today, across every business function."],
- ["people","People and HR","Recruiting, onboarding, employee records, time, learning and payroll in one pipeline."],
- ["marketing","Marketing","Campaigns, website, content and analytics tied to leads and revenue."],
- ["sales","Sales and customer","CRM pipeline, booking, commerce, point of sale and support."],
- ["finance","Finance","Invoices, accounting, payroll cost, reporting and audit-ready totals."],
- ["operations","Operations","Inventory, maintenance, fleet, projects and work orders."],
- ["admin","Admin and audit","Documents, knowledge, approvals, audit log and compliance evidence."],
- ["modules","Open-source modules","The best open-source project behind each function, from the catalog in this repo."]
+let db=JSON.parse(localStorage.getItem("sme-app-v2")||"null")||structuredClone(seed);
+let view="home", tab="table", query="";
+const NAV=[
+ ["Workspace",[["home","Home","#171717"],["inbox","Inbox & approvals","#e67700"]]],
+ ["People and HR",[["candidates","Candidates","#7048e8"],["employees","Employees","#1971c2"],["payroll","Payroll","#2b8a3e"]]],
+ ["Marketing",[["campaigns","Campaigns","#c2255c"],["website","Website & analytics","#e67700"]]],
+ ["Sales and customer",[["companies","Companies","#0e9f6e"],["deals","Deals","#6d5df6"],["support","Support","#1971c2"]]],
+ ["Finance",[["invoices","Invoices","#2b8a3e"],["reports","Reports","#171717"]]],
+ ["Operations",[["inventory","Inventory","#e67700"],["work","Work orders & tasks","#7048e8"]]],
+ ["Admin",[["documents","Documents & audit","#666"],["modules","Open-source modules","#999"]]]
 ];
-function save(){localStorage.setItem("sme-automation-demo",JSON.stringify(db))}
-function audit(action){db.audit.unshift({at:new Date().toLocaleString(),actor:"Owner",action});save()}
-function money(n){return db.company.currency+" "+Number(n).toLocaleString(undefined,{maximumFractionDigits:0})}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function q(){return document.getElementById("search").value.trim().toLowerCase()}
-function match(x){return !q() || JSON.stringify(x).toLowerCase().includes(q())}
-function setView(v){view=v;render()}
-function resetDemo(){if(confirm("Reset demo data?")){db=structuredClone(seed);save();render()}}
-function nav(){
- document.getElementById("nav").innerHTML = views.map(v=>`<button class="${view===v[0]?'active':''}" onclick="setView('${v[0]}')">${v[1]}</button>`).join("");
- const v=views.find(x=>x[0]===view); document.getElementById("title").textContent=v[1]; document.getElementById("subtitle").textContent=v[2];
+const TITLES={home:"Home",inbox:"Inbox & approvals",candidates:"Candidates",employees:"Employees",payroll:"Payroll",campaigns:"Campaigns",website:"Website & analytics",companies:"Companies",deals:"Deals",support:"Support",invoices:"Invoices",reports:"Reports",inventory:"Inventory",work:"Work orders & tasks",documents:"Documents & audit",modules:"Open-source modules"};
+function save(){localStorage.setItem("sme-app-v2",JSON.stringify(db))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return "CAD "+Number(n).toLocaleString()}
+function initials(n){return n.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}
+function chip(n){const c=COLORS[[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%COLORS.length];return `<span class="chip" style="background:${c}">${initials(n)}</span>`}
+function pill(s){const m={Paid:"green",Active:"green",Live:"green",Healthy:"green",Hired:"green",Won:"green",Offer:"purple",Interview:"blue",Negotiation:"purple",Proposal:"blue",Sent:"amber",Draft:"amber",Onboarding:"amber",Scheduled:"blue",Open:"amber","At risk":"red",Overdue:"red"};return `<span class="pill ${m[s]||""}">${esc(s)}</span>`}
+function audit(text){db.audit.unshift({at:"Just now",text});save()}
+function setView(v){view=v;tab="table";query="";render()}
+function countFor(v){return {candidates:db.candidates.length,employees:db.employees.length,companies:db.companies.length,deals:db.deals.length,campaigns:db.campaigns.length,invoices:db.invoices.length,inventory:db.inventory.length,work:db.work.length,inbox:db.work.filter(w=>w.status==="Open").length}[v]??""}
+function renderNav(){
+ document.getElementById("nav").innerHTML=NAV.map(([g,items])=>`<div class="group">${g}</div>`+items.map(([v,n,c])=>`<button class="nav ${view===v?'active':''}" onclick="setView('${v}')"><span class="dot" style="background:${c}"></span>${n}<span class="count">${countFor(v)}</span></button>`).join("")).join("");
+ document.getElementById("crumb").innerHTML=`Demo Company &nbsp;/&nbsp; <b>${TITLES[view]}</b>`;
 }
-function kpis(){
- const paid=db.invoices.filter(i=>i.status==="Paid").reduce((a,i)=>a+i.amount,0);
- const open=db.invoices.filter(i=>i.status!=="Paid").reduce((a,i)=>a+i.amount,0);
- const pipeline=db.deals.reduce((a,d)=>a+d.value,0);
- const payroll=db.employees.reduce((a,e)=>a+e.salary/24,0);
- return `<div class="grid">
-  <div class="card"><div class="label">Candidates in pipeline</div><div class="kpi">${db.candidates.length}</div><span class="pill gold">Candidate to payroll</span></div>
-  <div class="card"><div class="label">Employees</div><div class="kpi">${db.employees.length}</div><span class="muted">Next payroll ${money(payroll)}</span></div>
-  <div class="card"><div class="label">Sales pipeline</div><div class="kpi">${money(pipeline)}</div><span class="muted">${db.deals.length} open deals</span></div>
-  <div class="card"><div class="label">Cash collected / open</div><div class="kpi">${money(paid)}</div><span class="${open?'bad':'good'}">${money(open)} still open</span></div>
- </div>`;
-}
+function toolbar(placeholder){return `<div class="toolbar"><input placeholder="${placeholder}" value="${esc(query)}" oninput="query=this.value;renderPage()"><button class="btn" onclick="openNew()">+ New</button><span class="muted">Flexible objects · custom attributes · workflows · audit on every change</span></div>`}
+function tabs(){return `<div class="tabs"><button class="tab ${tab==='table'?'active':''}" onclick="tab='table';renderPage()">Table</button><button class="tab ${tab==='board'?'active':''}" onclick="tab='board';renderPage()">Board</button></div>`}
+function match(r){return !query||JSON.stringify(r).toLowerCase().includes(query.toLowerCase())}
+function table(head,rows){return `<table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.join("")||`<tr><td colspan="${head.length}" class="muted">No records match.</td></tr>`}</table>`}
+function board(items,stageKey,stages,card){return `<div class="kanban">${stages.map(s=>`<div class="col"><h3>${s} · ${items.filter(x=>x[stageKey]===s).length}</h3>${items.filter(x=>x[stageKey]===s&&match(x)).map(card).join("")}</div>`).join("")}</div>`}
+
 function home(){
- return `${kpis()}
- <div class="flow"><span>Candidate</span>→<span>Offer</span>→<span>Employee</span>→<span>Onboarding</span>→<span>Time</span>→<span>Payroll</span>→<span>Accounting</span>→<span>Audit</span></div>
- <div class="notice"><strong>Foundation build, month 1–3.</strong> This is the standing application shell. The catalog stays in the repo. Each module below will be connected to the best open-source project for that function, then rebuilt boutique where it matters. Demo data is stored only in your browser.</div>
- <h2>Needs attention</h2><div class="grid">
-  ${db.inventory.filter(i=>i.stock<i.reorder).map(i=>`<div class="card"><h3>${esc(i.item)}</h3><span class="bad">Low stock: ${i.stock}</span><div class="muted">Reorder point ${i.reorder}</div></div>`).join("")}
-  ${db.invoices.filter(i=>i.status==="Overdue").map(i=>`<div class="card"><h3>Overdue invoice #${i.id}</h3>${esc(i.customer)}<div class="bad">${money(i.amount)}</div></div>`).join("")}
-  ${db.tasks.map(t=>`<div class="card"><h3>${esc(t.title)}</h3><span class="muted">${esc(t.owner)} · ${esc(t.status)}</span></div>`).join("")}
- </div><h2>Recent audit trail</h2>${auditTable(6)}`;
+ const pipeline=db.deals.reduce((a,d)=>a+d.value,0),openInv=db.invoices.filter(i=>i.status!=="Paid").reduce((a,i)=>a+i.amount,0);
+ return `<h1>Good afternoon</h1><div class="sub">One workspace for the whole company. Records, workflows and reporting share the same data, so candidate → employee → payroll and lead → deal → invoice → report are one flow, not five tools.</div>
+ <div class="cards">
+  <div class="card"><div class="muted">Sales pipeline</div><div class="big">${money(pipeline)}</div><div class="bar"><i style="width:68%"></i></div><p class="muted">${db.deals.length} open deals</p></div>
+  <div class="card"><div class="muted">Open receivables</div><div class="big">${money(openInv)}</div><div class="bar"><i style="width:42%;background:#e67700"></i></div><p class="muted">1 overdue invoice needs follow-up</p></div>
+  <div class="card"><div class="muted">Hiring pipeline</div><div class="big">${db.candidates.length} candidates</div><div class="bar"><i style="width:55%;background:#7048e8"></i></div><p class="muted">1 offer out · payroll draft ready</p></div>
+  <div class="card"><div class="muted">Campaign leads</div><div class="big">${db.campaigns.reduce((a,c)=>a+c.leads,0)}</div><div class="bar"><i style="width:74%;background:#c2255c"></i></div><p class="muted">${db.campaigns.reduce((a,c)=>a+c.converted,0)} converted</p></div>
+ </div>
+ <h2 style="margin-top:26px">Automations running</h2>
+ <div class="cards">
+  <div class="card"><h3>Candidate hired → employee</h3><p class="muted">Creates employee record, onboarding tasks, document requests and payroll setup.</p>${pill("Live")}</div>
+  <div class="card"><h3>Deal won → invoice</h3><p class="muted">Creates invoice, updates company health and finance reporting.</p>${pill("Live")}</div>
+  <div class="card"><h3>Invoice overdue → reminder</h3><p class="muted">Sends reminder, creates owner task, writes audit event.</p>${pill("Live")}</div>
+  <div class="card"><h3>Low stock → purchase task</h3><p class="muted">Tire stock is below reorder point. Purchase task suggested.</p>${pill("Needs approval")}</div>
+ </div>
+ <h2 style="margin-top:26px">Recent activity</h2><div class="timeline">${db.audit.slice(0,6).map(a=>`<div><b>${esc(a.at)}</b><br>${esc(a.text)}</div>`).join("")}</div>`;
 }
-function auditTable(limit=50){
- return `<table><tr><th>When</th><th>Actor</th><th>Action</th></tr>${db.audit.slice(0,limit).map(a=>`<tr><td>${esc(a.at)}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td></tr>`).join("")}</table>`;
-}
-function people(){
+function candidates(){
  const stages=["Applied","Screening","Interview","Offer","Hired"];
- const gross=db.employees.reduce((a,e)=>a+e.salary/24,0), deductions=gross*0.22;
- return `<h2>Candidate selection</h2>
- <form class="form" onsubmit="addCandidate(event)"><input name="name" required placeholder="Candidate name"><input name="role" required placeholder="Role"><button class="btn">Add candidate</button></form>
- <div class="pipeline">${stages.map(s=>`<div class="col"><strong>${s}</strong>${db.candidates.filter(c=>c.stage===s&&match(c)).map(c=>`<div class="record"><strong>${esc(c.name)}</strong><div class="muted">${esc(c.role)} · score ${c.score}</div>${s!=="Hired"?`<button class="btn small" onclick="advanceCandidate(${c.id})">${s==="Offer"?"Hire":"Advance"}</button>`:""}</div>`).join("")}</div>`).join("")}</div>
- <h2>Employees and payroll</h2>
- <table><tr><th>Employee</th><th>Role</th><th>Status</th><th>Salary</th><th>This period gross</th></tr>
- ${db.employees.filter(match).map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.role)}</td><td>${esc(e.status)}</td><td>${money(e.salary)}</td><td>${money(e.salary/24)}</td></tr>`).join("")}</table>
- <div class="card" style="margin-top:14px"><h3>Payroll run · ${esc(db.payroll.period)} · ${esc(db.payroll.status)}</h3>
- <p class="muted">Gross ${money(gross)} · estimated deductions ${money(deductions)} · net ${money(gross-deductions)}. Estimate only. Country tax rules, filing and payment are a later regulated step.</p>
- <button class="btn" onclick="approvePayroll()">Approve payroll</button></div>`;
+ const card=c=>`<div class="kcard" onclick="openRecord('candidates','${c.id}')"><div class="person">${chip(c.name)}${esc(c.name)}</div><p class="muted">${esc(c.role)}<br>Score ${c.score} · ${esc(c.source)}</p>${pill(c.stage)}</div>`;
+ return `<h1>Candidates</h1><div class="sub">Recruiting object. Hire someone and the employee, onboarding and payroll records are created automatically.</div>${tabs()}${toolbar("Filter candidates…")}
+ ${tab==="board"?board(db.candidates,"stage",stages,card):table(["Candidate","Role","Stage","Score","Source","Owner"],db.candidates.filter(match).map(c=>`<tr class="row" onclick="openRecord('candidates','${c.id}')"><td><div class="person">${chip(c.name)}${esc(c.name)}</div></td><td>${esc(c.role)}</td><td>${pill(c.stage)}</td><td>${c.score}</td><td>${esc(c.source)}</td><td>${esc(c.owner)}</td></tr>`))}`;
 }
-function addCandidate(e){e.preventDefault();const f=new FormData(e.target);db.candidates.push({id:Date.now(),name:f.get("name"),role:f.get("role"),stage:"Applied",score:70});audit("Candidate added: "+f.get("name"));save();render()}
-function advanceCandidate(id){
- const stages=["Applied","Screening","Interview","Offer","Hired"];const c=db.candidates.find(x=>x.id===id);
- c.stage=stages[Math.min(stages.indexOf(c.stage)+1,stages.length-1)];
- if(c.stage==="Hired" && !db.employees.some(e=>e.name===c.name)){
-   db.employees.push({id:Date.now(),name:c.name,role:c.role,salary:65000,status:"Onboarding"});
-   db.tasks.push({id:Date.now()+1,title:"Onboard "+c.name,owner:"HR",status:"Open"});
-   audit("Candidate hired, employee and onboarding created: "+c.name);
- } else audit("Candidate advanced to "+c.stage+": "+c.name);
- save();render();
+function employees(){
+ return `<h1>Employees</h1><div class="sub">Employee records created from hiring, feeding time, learning and payroll.</div>${toolbar("Filter employees…")}
+ ${table(["Employee","Role","Department","Status","Salary"],db.employees.filter(match).map(e=>`<tr class="row" onclick="openRecord('employees','${e.id}')"><td><div class="person">${chip(e.name)}${esc(e.name)}</div></td><td>${esc(e.role)}</td><td>${esc(e.dept)}</td><td>${pill(e.status)}</td><td>${money(e.salary)}</td></tr>`))}`;
+}
+function payroll(){
+ const gross=db.employees.reduce((a,e)=>a+e.salary/24,0),ded=gross*.22;
+ return `<h1>Payroll</h1><div class="sub">${db.payroll.period} · ${db.payroll.status}. Calculation and approval here. Country tax filing and payment are the next regulated step, with a provider export first.</div>
+ <div class="cards"><div class="card"><div class="muted">Gross pay</div><div class="big">${money(gross)}</div></div><div class="card"><div class="muted">Estimated deductions</div><div class="big">${money(ded)}</div></div><div class="card"><div class="muted">Net pay</div><div class="big">${money(gross-ded)}</div></div></div>
+ <div style="margin:18px 0"><button class="btn primary" onclick="approvePayroll()">Approve payroll run</button></div>
+ ${table(["Employee","Role","Gross this period","Status"],db.employees.map(e=>`<tr><td><div class="person">${chip(e.name)}${esc(e.name)}</div></td><td>${esc(e.role)}</td><td>${money(e.salary/24)}</td><td>${pill(db.payroll.status)}</td></tr>`))}`;
 }
 function approvePayroll(){db.payroll.status="Approved";audit("Payroll approved for "+db.payroll.period);save();render()}
-function marketing(){
- return `<h2>Campaigns</h2><form class="form" onsubmit="addCampaign(event)"><input name="name" required placeholder="Campaign name"><select name="channel"><option>Email</option><option>Website</option><option>Social</option><option>Ads</option></select><button class="btn">Add campaign</button></form>
- <div class="grid">${db.campaigns.filter(match).map(c=>`<div class="card"><span class="pill">${esc(c.channel)}</span><h3 style="margin-top:10px">${esc(c.name)}</h3><div class="kpi">${c.leads}</div><span class="muted">leads · ${esc(c.status)}</span></div>`).join("")}</div>
- <h2>Open-source behind this</h2><p class="muted">Mautic for journeys, listmonk for newsletters, Ghost or WordPress for website and content, Matomo for analytics. Consent and attribution are core data, not campaign afterthoughts.</p>`;
+function campaigns(){
+ return `<h1>Campaigns</h1><div class="sub">Marketing tied to leads, companies and revenue, not vanity metrics.</div>${toolbar("Filter campaigns…")}
+ ${table(["Campaign","Channel","Leads","Converted","Conversion","Status"],db.campaigns.filter(match).map(c=>`<tr class="row" onclick="openRecord('campaigns','${c.id}')"><td><b>${esc(c.name)}</b></td><td>${esc(c.channel)}</td><td>${c.leads}</td><td>${c.converted}</td><td>${c.leads?Math.round(c.converted/c.leads*100):0}%</td><td>${pill(c.status)}</td></tr>`))}`;
 }
-function addCampaign(e){e.preventDefault();const f=new FormData(e.target);db.campaigns.push({id:Date.now(),name:f.get("name"),channel:f.get("channel"),leads:0,status:"Draft"});audit("Campaign created: "+f.get("name"));save();render()}
-function sales(){
- return `<h2>Deals</h2><form class="form" onsubmit="addDeal(event)"><input name="company" required placeholder="Company"><input name="value" required type="number" min="1" placeholder="Value"><button class="btn">Add deal</button></form>
- <table><tr><th>Company</th><th>Stage</th><th>Value</th><th></th></tr>${db.deals.filter(match).map(d=>`<tr><td>${esc(d.company)}</td><td>${esc(d.stage)}</td><td>${money(d.value)}</td><td><button class="btn small secondary" onclick="winDeal(${d.id})">Mark won + invoice</button></td></tr>`).join("")}</table>
- <h2>Open-source behind this</h2><p class="muted">Twenty, EspoCRM or Krayin for CRM. Cal for booking, Medusa for commerce, Open Source POS for retail, Chatwoot for customer support.</p>`;
+function companies(){
+ return `<h1>Companies</h1><div class="sub">Customer and prospect records, enriched from deals, invoices and support.</div>${toolbar("Filter companies…")}
+ ${table(["Company","Industry","Owner","Health","Open deals","Open invoices"],db.companies.filter(match).map(c=>`<tr class="row" onclick="openRecord('companies','${c.id}')"><td><div class="person">${chip(c.name)}${esc(c.name)}</div></td><td>${esc(c.industry)}</td><td>${esc(c.owner)}</td><td>${pill(c.health)}</td><td>${db.deals.filter(d=>d.company===c.name&&d.stage!=="Won").length}</td><td>${money(db.invoices.filter(i=>i.customer===c.name&&i.status!=="Paid").reduce((a,i)=>a+i.amount,0))}</td></tr>`))}`;
 }
-function addDeal(e){e.preventDefault();const f=new FormData(e.target);db.deals.push({id:Date.now(),company:f.get("company"),value:Number(f.get("value")),stage:"Discovery"});audit("Deal added: "+f.get("company"));save();render()}
-function winDeal(id){const d=db.deals.find(x=>x.id===id);d.stage="Won";const inv={id:1000+db.invoices.length+1,customer:d.company,amount:d.value,status:"Sent"};db.invoices.push(inv);audit("Deal won and invoice created: "+d.company+" "+money(d.value));save();render()}
-function finance(){
- const paid=db.invoices.filter(i=>i.status==="Paid").reduce((a,i)=>a+i.amount,0);
- const open=db.invoices.filter(i=>i.status!=="Paid").reduce((a,i)=>a+i.amount,0);
- const payroll=db.employees.reduce((a,e)=>a+e.salary/24,0);
- return `${kpis()}<h2>Invoices</h2>
- <form class="form" onsubmit="addInvoice(event)"><input name="customer" required placeholder="Customer"><input name="amount" required type="number" min="1" placeholder="Amount"><button class="btn">Create invoice</button></form>
- <table><tr><th>#</th><th>Customer</th><th>Amount</th><th>Status</th><th></th></tr>${db.invoices.filter(match).map(i=>`<tr><td>${i.id}</td><td>${esc(i.customer)}</td><td>${money(i.amount)}</td><td>${esc(i.status)}</td><td>${i.status!=="Paid"?`<button class="btn small" onclick="payInvoice(${i.id})">Mark paid</button>`:""}</td></tr>`).join("")}</table>
- <h2>Financial-ready summary</h2><div class="card">Collected ${money(paid)} · Open receivables ${money(open)} · Next payroll gross ${money(payroll)} · Payroll status ${esc(db.payroll.status)}.<br><span class="muted">Next foundation step: double-entry journal, period close, reconciliation and accountant export. Invoice Ninja, Akaunting, Bigcapital and ERPNext are the catalog candidates behind this module.</span></div>`;
+function deals(){
+ const stages=["Discovery","Proposal","Negotiation","Won"];
+ const card=d=>`<div class="kcard" onclick="openRecord('deals','${d.id}')"><b>${esc(d.name)}</b><p class="muted">${esc(d.company)}<br>${money(d.value)} · closes ${esc(d.close)}</p>${pill(d.stage)}</div>`;
+ return `<h1>Deals</h1><div class="sub">Sales pipeline. Mark a deal won and an invoice is created in Finance.</div>${tabs()}${toolbar("Filter deals…")}
+ ${tab==="board"?board(db.deals,"stage",stages,card):table(["Deal","Company","Stage","Value","Close"],db.deals.filter(match).map(d=>`<tr class="row" onclick="openRecord('deals','${d.id}')"><td><b>${esc(d.name)}</b></td><td>${esc(d.company)}</td><td>${pill(d.stage)}</td><td>${money(d.value)}</td><td>${esc(d.close)}</td></tr>`))}`;
 }
-function addInvoice(e){e.preventDefault();const f=new FormData(e.target);db.invoices.push({id:1000+db.invoices.length+1,customer:f.get("customer"),amount:Number(f.get("amount")),status:"Sent"});audit("Invoice created: "+f.get("customer"));save();render()}
-function payInvoice(id){const i=db.invoices.find(x=>x.id===id);i.status="Paid";audit("Invoice paid: #"+id+" "+money(i.amount));save();render()}
-function operations(){
- return `<h2>Inventory</h2><table><tr><th>Item</th><th>Stock</th><th>Reorder point</th><th>Status</th></tr>${db.inventory.filter(match).map(i=>`<tr><td>${esc(i.item)}</td><td>${i.stock}</td><td>${i.reorder}</td><td class="${i.stock<i.reorder?'bad':'good'}">${i.stock<i.reorder?'Reorder':'OK'}</td></tr>`).join("")}</table>
- <h2>Work orders, maintenance and fleet</h2><div class="grid">${db.workOrders.filter(match).map(w=>`<div class="card"><h3>${esc(w.title)}</h3><span class="muted">${esc(w.owner)} · ${esc(w.status)}</span></div>`).join("")}</div>
- <h2>Open-source behind this</h2><p class="muted">InvenTree for inventory, frePPLe for planning, Atlas CMMS for maintenance, Traccar for fleet GPS, Plane for projects. Field service, dispatch, quality and manufacturing are mapped as gaps in the business map.</p>`;
+function invoices(){
+ return `<h1>Invoices</h1><div class="sub">Quote to cash, with reminders, payment status and audit trail.</div>${toolbar("Filter invoices…")}
+ ${table(["Invoice","Customer","Amount","Due","Status"],db.invoices.filter(match).map(i=>`<tr class="row" onclick="openRecord('invoices','${i.id}')"><td><b>${esc(i.name)}</b></td><td>${esc(i.customer)}</td><td>${money(i.amount)}</td><td>${esc(i.due)}</td><td>${pill(i.status)}</td></tr>`))}`;
 }
-function admin(){
- return `<h2>Approvals and tasks</h2><div class="grid">${db.tasks.filter(match).map(t=>`<div class="card"><h3>${esc(t.title)}</h3><span class="muted">${esc(t.owner)} · ${esc(t.status)}</span></div>`).join("")}</div>
- <h2>Audit log</h2>${auditTable()}
- <h2>Open-source behind this</h2><p class="muted">Paperless-ngx for document vault and OCR, DocuSeal or Documenso for signing, BookStack for SOPs, Nextcloud for files. Audit, legal, risk and compliance are core foundations still to build, not a catalog tool.</p>`;
+function inventory(){
+ return `<h1>Inventory</h1><div class="sub">Stock, reorder points and locations. Low stock can create a purchase task for approval.</div>${toolbar("Filter inventory…")}
+ ${table(["Item","Stock","Reorder point","Location","Status"],db.inventory.filter(match).map(i=>`<tr class="row" onclick="openRecord('inventory','${i.id}')"><td><b>${esc(i.name)}</b></td><td>${i.stock}</td><td>${i.reorder}</td><td>${esc(i.location)}</td><td>${i.stock<i.reorder?pill("At risk"):pill("Healthy")}</td></tr>`))}`;
+}
+function work(){
+ const stages=["Open","Scheduled","Done"];
+ const card=w=>`<div class="kcard" onclick="openRecord('work','${w.id}')"><b>${esc(w.name)}</b><p class="muted">${esc(w.owner)} · due ${esc(w.due)}</p>${pill(w.status)}</div>`;
+ return `<h1>Work orders & tasks</h1><div class="sub">Operations work, approvals and follow-ups in one list.</div>${tabs()}${toolbar("Filter work…")}
+ ${tab==="board"?board(db.work,"status",stages,card):table(["Work","Owner","Due","Status"],db.work.filter(match).map(w=>`<tr class="row" onclick="openRecord('work','${w.id}')"><td><b>${esc(w.name)}</b></td><td>${esc(w.owner)}</td><td>${esc(w.due)}</td><td>${pill(w.status)}</td></tr>`))}`;
+}
+function simple(title,sub,body){return `<h1>${title}</h1><div class="sub">${sub}</div>${body}`}
+function reports(){
+ const paid=db.invoices.filter(i=>i.status==="Paid").reduce((a,i)=>a+i.amount,0),open=db.invoices.filter(i=>i.status!=="Paid").reduce((a,i)=>a+i.amount,0),pay=db.employees.reduce((a,e)=>a+e.salary/24,0);
+ return simple("Reports","Financial-ready reporting from the same records: collected, receivables, payroll cost and pipeline, with audit behind every number.",
+ `<div class="cards"><div class="card"><div class="muted">Collected</div><div class="big">${money(paid)}</div></div><div class="card"><div class="muted">Receivables</div><div class="big">${money(open)}</div></div><div class="card"><div class="muted">Payroll this period</div><div class="big">${money(pay)}</div></div><div class="card"><div class="muted">Pipeline</div><div class="big">${money(db.deals.reduce((a,d)=>a+d.value,0))}</div></div></div>
+ <p class="muted" style="margin-top:18px">Next foundation step: double-entry journal, period close, bank reconciliation and accountant export pack.</p>`);
+}
+function documents(){
+ return simple("Documents & audit","Document vault, signing, SOPs and an immutable audit trail across every module.",
+ `<h2>Activity and audit log</h2><div class="timeline">${db.audit.map(a=>`<div><b>${esc(a.at)}</b><br>${esc(a.text)}</div>`).join("")}</div>`);
 }
 function modules(){
- const rows=[
-  ["People and HR","OpenCATS · Frappe HR · Horilla · OrangeHRM · Kimai · Moodle"],
-  ["Marketing","Mautic · listmonk · Ghost · WordPress · Matomo"],
-  ["Sales and customer","Twenty · EspoCRM · Krayin · Cal · Medusa · Open Source POS · Chatwoot · Zammad"],
-  ["Finance","Invoice Ninja · Akaunting · Bigcapital · ERPNext accounting"],
-  ["Operations","InvenTree · frePPLe · OpenBoxes · Atlas CMMS · Traccar · Plane"],
-  ["Admin and office","Paperless-ngx · Paperless-AI · DocuSeal · Documenso · Stirling-PDF · BookStack · Nextcloud"],
-  ["Technology and security","Keycloak · Vaultwarden · GLPI · Snipe-IT · Uptime Kuma · Grafana"],
-  ["Data, AI and automation","n8n · Activepieces · Windmill · Node-RED · Open WebUI · AnythingLLM · Dify · Langflow · Metabase · Superset · NocoDB · Appsmith · ToolJet"],
-  ["Cross-function ERP","ERPNext · Odoo Community · Dolibarr"]
- ];
- return `<p class="sub">59 tools in the catalog, organised by business function with special categories inside each. Full list, use cases, advantages, disadvantages and licences are in the repo README. Missing aspects are tracked in the business map, not hidden.</p>
- <table><tr><th>Business function</th><th>Open-source projects</th></tr>${rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join("")}</table>`;
+ const rows=[["People and HR","OpenCATS · Frappe HR · Horilla · OrangeHRM · Kimai · Moodle"],["Marketing","Mautic · listmonk · Ghost · WordPress · Matomo"],["Sales and customer","Twenty · EspoCRM · Krayin · Cal · Medusa · Open Source POS · Chatwoot"],["Finance","Invoice Ninja · Akaunting · Bigcapital · ERPNext"],["Operations","InvenTree · frePPLe · Atlas CMMS · Traccar · Plane"],["Admin and office","Paperless-ngx · DocuSeal · BookStack · Nextcloud"],["Technology and security","Keycloak · Vaultwarden · GLPI · Snipe-IT · Grafana"],["Data, AI and automation","n8n · Activepieces · AnythingLLM · Dify · Metabase · Superset"]];
+ return simple("Open-source modules","59 catalog tools organised by business function. This application is the unified shell and data model. Each function connects to the best open-source project behind it, then gets rebuilt boutique where it matters.",
+ table(["Business function","Projects"],rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`)));
 }
-function render(){
- nav();
- document.getElementById("app").innerHTML = {home,people,marketing,sales,finance,operations,admin,modules}[view]();
+const PAGES={home,inbox:()=>simple("Inbox & approvals","Work waiting on a human decision. Automations prepare, people approve.",work().replace(/<h1>.*?<\/div>/s,"")),candidates,employees,payroll,campaigns,website:()=>simple("Website & analytics","Ghost or WordPress for publishing, Matomo for analytics, leads flowing into Companies and Deals.",campaigns().replace(/<h1>.*?<\/div>/s,"")),companies,deals,support:()=>simple("Support","Chatwoot or Zammad behind this view, linked to company, deal and invoice records.",companies().replace(/<h1>.*?<\/div>/s,"")),invoices,reports,inventory,work,documents,modules};
+function renderPage(){document.getElementById("page").innerHTML=PAGES[view]()}
+function render(){renderNav();renderPage()}
+
+/* record drawer */
+function openRecord(kind,id){
+ const r=db[kind].find(x=>x.id===id); if(!r)return;
+ const fields=Object.entries(r).filter(([k])=>k!=="id").map(([k,v])=>`<div class="field"><span>${esc(k)}</span><b>${typeof v==="number"&&["value","amount","salary"].includes(k)?money(v):esc(v)}</b></div>`).join("");
+ let actions="";
+ if(kind==="candidates"&&r.stage!=="Hired")actions=`<button class="btn primary" onclick="advanceCandidate('${id}')">${r.stage==="Offer"?"Hire candidate":"Advance stage"}</button>`;
+ if(kind==="deals"&&r.stage!=="Won")actions=`<button class="btn primary" onclick="winDeal('${id}')">Mark won + create invoice</button>`;
+ if(kind==="invoices"&&r.status!=="Paid")actions=`<button class="btn primary" onclick="payInvoice('${id}')">Mark paid</button>`;
+ if(kind==="work"&&r.status!=="Done")actions=`<button class="btn primary" onclick="doneWork('${id}')">Mark done</button>`;
+ document.getElementById("drawer").innerHTML=`<button class="btn" style="float:right" onclick="closeDrawer()">Close</button>
+ <div class="person" style="font-size:18px">${chip(r.name)}${esc(r.name)}</div><p class="muted">${TITLES[view]} record · custom attributes · relationships · workflow history</p>
+ ${fields}<div style="margin:18px 0">${actions}</div>
+ <h3>Timeline</h3><div class="timeline"><div><b>Created</b><br>Record created in SME Automation</div><div><b>Automation</b><br>Related records and audit events stay linked</div></div>`;
+ document.getElementById("drawer").classList.add("open");
 }
+function closeDrawer(){document.getElementById("drawer").classList.remove("open")}
+function advanceCandidate(id){const stages=["Applied","Screening","Interview","Offer","Hired"],c=db.candidates.find(x=>x.id===id);c.stage=stages[Math.min(stages.indexOf(c.stage)+1,4)];
+ if(c.stage==="Hired"&&!db.employees.some(e=>e.name===c.name)){db.employees.push({id:"e"+Date.now(),name:c.name,role:c.role,dept:"Operations",salary:65000,status:"Onboarding"});db.work.push({id:"w"+Date.now(),name:"Onboard "+c.name,owner:"HR",status:"Open",due:"This week"});audit("Candidate hired, employee + onboarding created: "+c.name)}
+ else audit("Candidate moved to "+c.stage+": "+c.name);save();closeDrawer();render()}
+function winDeal(id){const d=db.deals.find(x=>x.id===id);d.stage="Won";db.invoices.push({id:"i"+Date.now(),name:"Invoice #"+(1000+db.invoices.length+1),customer:d.company,amount:d.value,status:"Sent",due:"Net 30"});audit("Deal won, invoice created: "+d.company);save();closeDrawer();render()}
+function payInvoice(id){const i=db.invoices.find(x=>x.id===id);i.status="Paid";audit("Invoice paid: "+i.name);save();closeDrawer();render()}
+function doneWork(id){const w=db.work.find(x=>x.id===id);w.status="Done";audit("Work completed: "+w.name);save();closeDrawer();render()}
+
+/* new record */
+function openNew(){
+ const kind={candidates:"candidates",employees:"employees",companies:"companies",deals:"deals",campaigns:"campaigns",invoices:"invoices",inventory:"inventory",work:"work"}[view]||"candidates";
+ document.getElementById("sheet").innerHTML=`<h2 style="margin-top:0">New ${kind.slice(0,-1)} record</h2>
+ <label>Name</label><input id="newname" placeholder="Name">
+ <label>Detail</label><input id="newdetail" placeholder="Role, company, channel or owner">
+ <label>Amount / value, if relevant</label><input id="newamount" type="number" placeholder="0">
+ <div style="display:flex;gap:8px;margin-top:18px"><button class="btn primary" onclick="createRecord('${kind}')">Create record</button><button class="btn" onclick="closeModal()">Cancel</button></div>`;
+ document.getElementById("modal").classList.add("open");document.getElementById("newname").focus();
+}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function createRecord(kind){
+ const name=document.getElementById("newname").value.trim(),detail=document.getElementById("newdetail").value.trim(),amount=Number(document.getElementById("newamount").value||0);
+ if(!name)return alert("Name is required");
+ const base={id:kind[0]+Date.now(),name};
+ if(kind==="candidates")db.candidates.push({...base,role:detail||"Open role",stage:"Applied",score:70,source:"Manual",owner:"Owner"});
+ if(kind==="employees")db.employees.push({...base,role:detail||"Team member",dept:"Operations",salary:amount||65000,status:"Onboarding"});
+ if(kind==="companies")db.companies.push({...base,industry:detail||"General",owner:"Owner",health:"Healthy"});
+ if(kind==="deals")db.deals.push({...base,company:detail||"New company",value:amount,stage:"Discovery",close:"TBD"});
+ if(kind==="campaigns")db.campaigns.push({...base,channel:detail||"Email",leads:0,converted:0,status:"Draft"});
+ if(kind==="invoices")db.invoices.push({...base,customer:detail||"Customer",amount,status:"Sent",due:"Net 30"});
+ if(kind==="inventory")db.inventory.push({...base,stock:amount,reorder:10,location:"Main warehouse"});
+ if(kind==="work")db.work.push({...base,owner:detail||"Owner",status:"Open",due:"This week"});
+ audit("Record created in "+kind+": "+name);save();closeModal();setView(kind);
+}
+/* command palette */
+function allRecords(){return ["candidates","employees","companies","deals","campaigns","invoices","inventory","work"].flatMap(k=>db[k].map(r=>({kind:k,r})))}
+function openPalette(){document.getElementById("palette").classList.add("open");document.getElementById("pinput").value="";paletteResults();document.getElementById("pinput").focus()}
+function closePalette(){document.getElementById("palette").classList.remove("open")}
+function paletteResults(){const q=document.getElementById("pinput").value.toLowerCase();
+ document.getElementById("presults").innerHTML=allRecords().filter(x=>!q||JSON.stringify(x.r).toLowerCase().includes(q)).slice(0,9)
+ .map(x=>`<div class="pitem" onclick="closePalette();setView('${x.kind}');openRecord('${x.kind}','${x.r.id}')"><b>${esc(x.r.name)}</b> <span class="muted">· ${x.kind}</span></div>`).join("")||`<div class="pitem muted">No records found.</div>`}
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()}if(e.key==="Escape"){closePalette();closeDrawer();closeModal()}});
 render();
-</script>
-</body>
-</html>
+</script></body></html>
