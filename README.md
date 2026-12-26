@@ -1,5 +1,11 @@
 # Awesome SME Automation
 
+## ▶ [Open the SME Automation application](app/)
+
+**The unified company application is the main project.** One standing application for a general company: candidate selection to payroll, marketing, sales, finance, operations, admin and audit. The open-source catalog below is the research list behind it, organised by business function. See the [business map](docs/BUSINESS-MAP.md) for what is covered and missing, and the [foundation plan](docs/PLAN.md) for the 1-3 month build.
+
+---
+
 **Open-source software a small or mid-size business can install and run today, organised by business function: People and HR, Marketing, Sales and customer, Finance, Operations, Admin and office, Technology and security, and Data, AI and automation.**
 Each entry is a complete product (not a code snippet or a one-off template) and is re-checked against GitHub every week.
 
