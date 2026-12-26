@@ -1,0 +1,39 @@
+# Build loop log
+
+Process, per owner instruction: audit, research, plan, build, audit, research,
+update plan, build and repeat. Foundations first. One tested slice per run.
+Commit only to this repo. Report one short line per run.
+
+## 2026-12-26 — Catalog by business function
+
+- Audit: 42 tools in 10 flat categories. Missing recruiting, payroll, learning,
+  website, analytics, POS, maintenance, fleet, knowledge, identity, IT assets,
+  monitoring.
+- Research: verified candidate projects on GitHub, active Dec 2026, licence read.
+- Build: 59 tools, 9 business functions, 23 special categories, business map
+  with missing aspects tracked, foundation plan.
+- Audit: build script regenerated README, 59 listed, stale library excluded.
+
+## 2026-12-26 — Unified application shell and platform foundation
+
+- Audit: static HTML alone is not an application. No backend, database, login
+  or integrations.
+- Research: Attio model is flexible objects, attributes, relationships,
+  workflows and AI over records, for CRM. Ours is the whole company.
+- Build: Attio-style workspace UI, FastAPI backend, PostgreSQL schema with
+  tenancy and audit, Docker Compose, candidate-to-payroll and deal-to-invoice
+  workflows.
+- Audit: API tested end to end. Fixed object naming and audit route conflicts.
+
+## 2026-12-26 — Identity research, seed, guard, tests
+
+- Audit: UI not yet connected to API, no seed data, no write guard, Docker
+  static path wrong, no tests in repo.
+- Research: Keycloak wins for B2B multi-tenancy, organizations, protocol depth
+  and Apache-2.0. authentik wins for forward-auth in front of self-hosted apps
+  without native SSO. Decision: Keycloak for customer identity, authentik
+  pattern only if internal tools need a proxy.
+- Plan: next slices are UI-to-API wiring, Keycloak OIDC, roles and permissions,
+  then module adapters by business function.
+- Build: seed endpoint, optional API-key guard on writes, Docker static path
+  fix, API tests in platform/tests.

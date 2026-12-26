@@ -8,7 +8,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlalchemy import Column, DateTime, Float, Integer, String, create_engine
@@ -78,8 +78,17 @@ def health():
 
 @app.get("/")
 def home():
-    index = Path(__file__).resolve().parents[2] / "app" / "index.html"
-    return FileResponse(index) if index.exists() else {"service": "SME Automation API", "docs": "/docs"}
+    for candidate in [Path(os.environ.get("STATIC_INDEX", "/app-static/index.html")),
+                      Path(__file__).resolve().parents[2] / "app" / "index.html"]:
+        if candidate.exists():
+            return FileResponse(candidate)
+    return {"service": "SME Automation API", "docs": "/docs"}
+
+
+def require_key(x_api_key: str | None = Header(default=None)):
+    expected = os.environ.get("SME_API_KEY")
+    if expected and x_api_key != expected:
+        raise HTTPException(401, "invalid API key")
 
 
 @app.get("/api/audit")
@@ -97,8 +106,36 @@ def list_records(object_type: str):
         return [serialize(r) for r in rows]
 
 
+SEED = [
+    ("candidate", "Aisha Khan", "Interview", "Operations Coordinator", 0),
+    ("candidate", "Emily Chen", "Offer", "Bookkeeper", 0),
+    ("employee", "Priya Nair", "Active", "Operations Manager", 92000),
+    ("employee", "Tom Becker", "Active", "Service Technician", 68000),
+    ("company", "Northgate Logistics", "Healthy", "Logistics", 0),
+    ("deal", "Northgate annual service contract", "Proposal", "Northgate Logistics", 48000),
+    ("campaign", "Spring service reminder", "Live", "Email", 124),
+    ("invoice", "Invoice #1001", "Paid", "Northgate Logistics", 12400),
+    ("inventory", "All-season tire 235/55R19", "At risk", "Main warehouse", 9),
+    ("work", "Approve payroll run", "Open", "Owner", 0),
+]
+
+
+@app.post("/api/seed")
+def seed(x_api_key: str | None = Header(default=None)):
+    require_key(x_api_key)
+    with Session() as db:
+        if db.query(Record).count():
+            return {"seeded": 0, "note": "records already exist"}
+        for object_type, name, status, detail, amount in SEED:
+            db.add(Record(object_type=object_type, name=name, status=status, detail=detail, amount=amount))
+        audit(db, "Demo workspace seeded")
+        db.commit()
+        return {"seeded": len(SEED)}
+
+
 @app.post("/api/{object_type}", status_code=201)
-def create_record(object_type: str, body: RecordIn):
+def create_record(object_type: str, body: RecordIn, x_api_key: str | None = Header(default=None)):
+    require_key(x_api_key)
     with Session() as db:
         r = Record(object_type=singular(object_type), **body.model_dump())
         db.add(r)
@@ -108,7 +145,8 @@ def create_record(object_type: str, body: RecordIn):
 
 
 @app.post("/api/candidates/{record_id}/hire")
-def hire_candidate(record_id: int):
+def hire_candidate(record_id: int, x_api_key: str | None = Header(default=None)):
+    require_key(x_api_key)
     with Session() as db:
         c = db.get(Record, record_id)
         if not c or c.object_type != "candidate":
@@ -124,7 +162,8 @@ def hire_candidate(record_id: int):
 
 
 @app.post("/api/deals/{record_id}/win")
-def win_deal(record_id: int):
+def win_deal(record_id: int, x_api_key: str | None = Header(default=None)):
+    require_key(x_api_key)
     with Session() as db:
         d = db.get(Record, record_id)
         if not d or d.object_type != "deal":
@@ -148,5 +187,7 @@ def payroll_run():
                 "estimated_deductions": round(deductions, 2),
                 "net": round(gross - deductions, 2),
                 "note": "Estimate only. Country tax filing is a later regulated step."}
+
+
 
 
