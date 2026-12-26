@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import os
 import sys
+import re
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +42,10 @@ def lic(x):
 
 def cell(t):
     return str(t).replace("|", "/").replace("\n", " ")
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
 def main():
@@ -73,7 +78,7 @@ def main():
     L = []
     L.append("""# Awesome SME Automation
 
-**Open-source software a small or mid-size business can install and run today, organised by the business process it automates.**
+**Open-source software a small or mid-size business can install and run today, organised by business function: People and HR, Marketing, Sales and customer, Finance, Operations, Admin and office, Technology and security, and Data, AI and automation.**
 Each entry is a complete product (not a code snippet or a one-off template) and is re-checked against GitHub every week.
 
 **Who it is for:** owners, operations managers and consultants who want to replace manual work or per-seat SaaS fees with
@@ -83,10 +88,14 @@ licence and live activity.
 ## Contents
 
 """)
+    seen_groups = []
     for c in cat["categories"]:
+        if c["group_name"] not in seen_groups:
+            seen_groups.append(c["group_name"])
+            L.append(f"- **[{c['group_name']}](#{slug(c['group_name'])})**\n")
         n = sum(1 for t in ok if t["cat"] == c["id"])
-        L.append(f"- [{c['name']}](#{c['name'].lower().replace(',', '').replace(' ', '-')}) ({n})\n")
-    L.append("- [Starter stacks](#starter-stacks)\n- [Workflow template libraries](#workflow-template-libraries)\n- [How tools are chosen](#how-tools-are-chosen)\n\n")
+        L.append(f"  - [{c['name']}](#{slug(c['name'])}) ({n})\n")
+    L.append("- [Starter stacks](#starter-stacks)\n- [Workflow template libraries](#workflow-template-libraries)\n- [Business map: what is covered, what is missing](docs/BUSINESS-MAP.md)\n- [How tools are chosen](#how-tools-are-chosen)\n\n")
 
     L.append(f"""## What "ready to use" means here
 
@@ -101,11 +110,15 @@ The **Status** column shows licence, GitHub stars, month of the last commit, and
 **Worked example:** [which of these tools a new field-service business can actually use](docs/USE-CASES-FIELD-SERVICE.md): run the business on them, build them into a product, or only learn from them, and why the licence decides.
 
 """)
+    seen_groups = []
     for c in cat["categories"]:
         tools = [t for t in ok if t["cat"] == c["id"]]
         if not tools:
             continue
-        L.append(f"## {c['name']}\n\n{c['why']}\n\n")
+        if c["group_name"] not in seen_groups:
+            seen_groups.append(c["group_name"])
+            L.append(f"## {c['group_name']}\n\n")
+        L.append(f"### {c['name']}\n\n{c['why']}\n\n")
         L.append("| Tool | Use case | Advantages | Disadvantages | Replaces | Status |\n")
         L.append("|---|---|---|---|---|---|\n")
         for t in sorted(tools, key=lambda x: -live[x["repo"]]["stars"]):
