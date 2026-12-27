@@ -37,3 +37,18 @@ Commit only to this repo. Report one short line per run.
   then module adapters by business function.
 - Build: seed endpoint, optional API-key guard on writes, Docker static path
   fix, API tests in platform/tests.
+
+## 2026-12-27 — UI wired to API, idempotent workflows
+
+- Audit: UI used localStorage only; hire/win could duplicate employee/invoice
+  on repeat calls; any object_type string was accepted by the API.
+- Research: same-origin serving (FastAPI serves UI + /api) avoids CORS and
+  keeps one deployable; static hosting keeps local-demo fallback.
+- Build: UI loads records/audit from API when online (seed on first run),
+  create/advance/hire/win/pay/done/approve-payroll write through API and
+  reload; API-key prompt on 401 (sessionStorage only). Backend: object-type
+  allowlist, PATCH status, payroll approve endpoint, idempotent hire/win.
+- Audit: no new dependencies or reused code (own code only, licence clean);
+  writes still API-key guarded when SME_API_KEY set; audit event per change.
+  Tests: 3 passed incl. idempotency; live uvicorn smoke (health, UI, seed,
+  candidates) OK. Next: Keycloak OIDC, roles/permissions, tenancy enforcement.

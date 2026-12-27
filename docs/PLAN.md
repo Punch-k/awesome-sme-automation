@@ -307,3 +307,11 @@ Commit only to Punch-k/awesome-sme-automation:
 - docs/DECISIONS.md, foundation decision records to fill in
 - docs/LICENCE-REGISTER.md, format plus current catalog verdicts
 - No app code yet, until Slice 0 decisions are answered
+
+## 11. Slice status update (2026-12-27)
+
+Done: workspace UI wired to FastAPI same-origin with local-demo fallback;
+candidate->employee->payroll-approve and deal->invoice->paid flows persist
+in the database with audit events; hire/win idempotent; object allowlist.
+Next slice: Keycloak OIDC login, roles/permissions, company_id tenancy
+enforcement on every query, then first module adapter.

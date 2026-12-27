@@ -66,6 +66,14 @@ def singular(object_type):
     return {"companies": "company"}.get(object_type, object_type.rstrip("s"))
 
 
+ALLOWED = {"candidate","employee","company","deal","campaign","invoice","inventory","work"}
+
+def check_type(object_type):
+    kind = singular(object_type)
+    if kind not in ALLOWED:
+        raise HTTPException(404, "unknown object type")
+    return kind
+
 def serialize(r):
     return {"id": r.id, "object_type": r.object_type, "name": r.name,
             "status": r.status, "detail": r.detail, "amount": r.amount}
@@ -102,7 +110,7 @@ def audit_log():
 @app.get("/api/{object_type}")
 def list_records(object_type: str):
     with Session() as db:
-        rows = db.query(Record).filter_by(object_type=singular(object_type)).order_by(Record.id.desc()).all()
+        rows = db.query(Record).filter_by(object_type=check_type(object_type)).order_by(Record.id.desc()).all()
         return [serialize(r) for r in rows]
 
 
@@ -137,9 +145,27 @@ def seed(x_api_key: str | None = Header(default=None)):
 def create_record(object_type: str, body: RecordIn, x_api_key: str | None = Header(default=None)):
     require_key(x_api_key)
     with Session() as db:
-        r = Record(object_type=singular(object_type), **body.model_dump())
+        r = Record(object_type=check_type(object_type), **body.model_dump())
         db.add(r)
         audit(db, f"{object_type} created: {body.name}")
+        db.commit()
+        return serialize(r)
+
+
+class StatusIn(BaseModel):
+    status: str
+
+@app.patch("/api/{object_type}/{record_id}")
+def update_status(object_type: str, record_id: int, body: StatusIn,
+                  x_api_key: str | None = Header(default=None)):
+    require_key(x_api_key)
+    with Session() as db:
+        r = db.get(Record, record_id)
+        if not r or r.object_type != check_type(object_type):
+            raise HTTPException(404, "record not found")
+        old = r.status
+        r.status = body.status
+        audit(db, f"{r.object_type} status {old} -> {body.status}: {r.name}")
         db.commit()
         return serialize(r)
 
@@ -151,6 +177,12 @@ def hire_candidate(record_id: int, x_api_key: str | None = Header(default=None))
         c = db.get(Record, record_id)
         if not c or c.object_type != "candidate":
             raise HTTPException(404, "candidate not found")
+        if c.status == "Hired":
+            employee = db.query(Record).filter_by(object_type="employee", name=c.name).first()
+            work = db.query(Record).filter_by(object_type="work", name=f"Onboard {c.name}").first()
+            return {"candidate": serialize(c),
+                    "employee": serialize(employee) if employee else None,
+                    "work": serialize(work) if work else None, "already_hired": True}
         c.status = "Hired"
         employee = Record(object_type="employee", name=c.name, status="Onboarding",
                           detail=c.detail, amount=65000)
@@ -168,6 +200,10 @@ def win_deal(record_id: int, x_api_key: str | None = Header(default=None)):
         d = db.get(Record, record_id)
         if not d or d.object_type != "deal":
             raise HTTPException(404, "deal not found")
+        if d.status == "Won":
+            invoice = db.query(Record).filter_by(object_type="invoice", name=f"Invoice for {d.name}").first()
+            return {"deal": serialize(d),
+                    "invoice": serialize(invoice) if invoice else None, "already_won": True}
         d.status = "Won"
         invoice = Record(object_type="invoice", name=f"Invoice for {d.name}",
                          status="Sent", detail=d.detail, amount=d.amount)
@@ -191,3 +227,13 @@ def payroll_run():
 
 
 
+
+
+@app.post("/api/payroll/approve")
+def payroll_approve(x_api_key: str | None = Header(default=None)):
+    require_key(x_api_key)
+    result = payroll_run()
+    with Session() as db:
+        audit(db, f"Payroll approved: {result['employees']} employees, net {result['net']}")
+        db.commit()
+    return {**result, "status": "Approved"}

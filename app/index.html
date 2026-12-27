@@ -71,7 +71,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#fafafa}
   <div class="ws"><div class="logo">S</div><div>Demo Company<div class="muted" style="font-weight:400;font-size:12px">SME Automation workspace</div></div></div>
   <button class="searchbtn" onclick="openPalette()"><span>Search or jump to…</span><kbd>⌘K</kbd></button>
   <div id="nav"></div>
-  <div class="sidefoot">One data model for the whole company.<br>Open-source modules behind each function.<br><a href="../docs/BUSINESS-MAP.md">Business map</a> · <a href="../README.md">Catalog</a></div>
+  <div class="sidefoot"><div id="apistatus">Local demo data</div>One data model for the whole company.<br>Open-source modules behind each function.<br><a href="../docs/BUSINESS-MAP.md">Business map</a> · <a href="../README.md">Catalog</a></div>
  </aside>
  <main>
   <div class="top"><div class="crumb" id="crumb"></div>
@@ -142,6 +142,36 @@ const NAV=[
 ];
 const TITLES={home:"Home",inbox:"Inbox & approvals",candidates:"Candidates",employees:"Employees",payroll:"Payroll",campaigns:"Campaigns",website:"Website & analytics",companies:"Companies",deals:"Deals",support:"Support",invoices:"Invoices",reports:"Reports",inventory:"Inventory",work:"Work orders & tasks",documents:"Documents & audit",modules:"Open-source modules"};
 function save(){localStorage.setItem("sme-app-v2",JSON.stringify(db))}
+
+/* API wiring: same-origin when served by FastAPI; local demo fallback on static hosting */
+let apiOnline=false;
+async function apiFetch(path,opts={}){
+ const key=sessionStorage.getItem("sme-api-key");
+ const headers={"Content-Type":"application/json",...(key?{"X-API-Key":key}:{}),...(opts.headers||{})};
+ let r=await fetch(path,{...opts,headers});
+ if(r.status===401){const k=prompt("API key required for writes");if(k){sessionStorage.setItem("sme-api-key",k);return apiFetch(path,opts)}}
+ if(!r.ok)throw new Error(path+" "+r.status);
+ return r.json();
+}
+const MAP={
+ candidates:r=>({id:r.id,name:r.name,role:r.detail||"Open role",stage:r.status,score:0,source:"API",owner:"Owner"}),
+ employees:r=>({id:r.id,name:r.name,role:r.detail||"Team member",dept:"Operations",salary:r.amount,status:r.status}),
+ companies:r=>({id:r.id,name:r.name,industry:r.detail||"General",owner:"Owner",health:r.status}),
+ deals:r=>({id:r.id,name:r.name,company:r.detail,value:r.amount,stage:r.status,close:"TBD"}),
+ campaigns:r=>({id:r.id,name:r.name,channel:r.detail,leads:r.amount,converted:0,status:r.status}),
+ invoices:r=>({id:r.id,name:r.name,customer:r.detail,amount:r.amount,status:r.status,due:"Net 30"}),
+ inventory:r=>({id:r.id,name:r.name,stock:r.amount,reorder:10,location:r.detail}),
+ work:r=>({id:r.id,name:r.name,owner:r.detail,status:r.status,due:"This week"})};
+async function loadFromApi(){
+ try{
+  const h=await apiFetch("/health"); if(!h.ok)throw 0;
+  await apiFetch("/api/seed",{method:"POST"});
+  for(const k of Object.keys(MAP)){db[k]=(await apiFetch("/api/"+k)).map(MAP[k])}
+  db.audit=(await apiFetch("/api/audit")).map(a=>({at:a.created_at.slice(0,16).replace("T"," "),text:a.action}));
+  apiOnline=true;document.getElementById("apistatus").textContent="Connected to API · records persist in database";
+  render();
+ }catch(e){apiOnline=false;document.getElementById("apistatus").textContent="Local demo data · start platform API to persist"}
+}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(n){return "CAD "+Number(n).toLocaleString()}
 function initials(n){return n.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}
@@ -300,5 +330,22 @@ function paletteResults(){const q=document.getElementById("pinput").value.toLowe
  document.getElementById("presults").innerHTML=allRecords().filter(x=>!q||JSON.stringify(x.r).toLowerCase().includes(q)).slice(0,9)
  .map(x=>`<div class="pitem" onclick="closePalette();setView('${x.kind}');openRecord('${x.kind}','${x.r.id}')"><b>${esc(x.r.name)}</b> <span class="muted">· ${x.kind}</span></div>`).join("")||`<div class="pitem muted">No records found.</div>`}
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()}if(e.key==="Escape"){closePalette();closeDrawer();closeModal()}});
-render();
+
+/* API-backed actions (override local ones when online) */
+const _advance=advanceCandidate,_win=winDeal,_pay=payInvoice,_done=doneWork,_create=createRecord,_approve=approvePayroll;
+advanceCandidate=async id=>{if(!apiOnline)return _advance(id);const c=db.candidates.find(x=>String(x.id)===String(id));
+ if(c.stage==="Offer")await apiFetch(`/api/candidates/${id}/hire`,{method:"POST"});
+ else{const st=["Applied","Screening","Interview","Offer","Hired"];await apiFetch(`/api/candidates/${id}`,{method:"PATCH",body:JSON.stringify({status:st[Math.min(st.indexOf(c.stage)+1,4)]})})}
+ closeDrawer();await loadFromApi()};
+winDeal=async id=>{if(!apiOnline)return _win(id);await apiFetch(`/api/deals/${id}/win`,{method:"POST"});closeDrawer();await loadFromApi()};
+payInvoice=async id=>{if(!apiOnline)return _pay(id);await apiFetch(`/api/invoices/${id}`,{method:"PATCH",body:JSON.stringify({status:"Paid"})});closeDrawer();await loadFromApi()};
+doneWork=async id=>{if(!apiOnline)return _done(id);await apiFetch(`/api/work/${id}`,{method:"PATCH",body:JSON.stringify({status:"Done"})});closeDrawer();await loadFromApi()};
+approvePayroll=async()=>{if(!apiOnline)return _approve();await apiFetch("/api/payroll/approve",{method:"POST"});db.payroll.status="Approved";await loadFromApi()};
+createRecord=async kind=>{if(!apiOnline)return _create(kind);
+ const name=document.getElementById("newname").value.trim(),detail=document.getElementById("newdetail").value.trim(),amount=Number(document.getElementById("newamount").value||0);
+ if(!name)return alert("Name is required");
+ const status={candidates:"Applied",employees:"Onboarding",companies:"Healthy",deals:"Discovery",campaigns:"Draft",invoices:"Sent",inventory:"In stock",work:"Open"}[kind];
+ await apiFetch("/api/"+kind,{method:"POST",body:JSON.stringify({name,detail,amount,status})});
+ closeModal();await loadFromApi();setView(kind)};
+render();loadFromApi();
 </script></body></html>
