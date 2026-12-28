@@ -1,39 +1,39 @@
 {
  "n8n-io/n8n": {
   "repo": "n8n-io/n8n",
-  "stars": 215643,
+  "stars": 215843,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://n8n.io"
  },
  "activepieces/activepieces": {
   "repo": "activepieces/activepieces",
-  "stars": 26322,
+  "stars": 26359,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.activepieces.com"
  },
  "windmill-labs/windmill": {
   "repo": "windmill-labs/windmill",
-  "stars": 19269,
+  "stars": 19286,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://windmill.dev"
  },
  "huginn/huginn": {
   "repo": "huginn/huginn",
-  "stars": 50915,
+  "stars": 50938,
   "license": "MIT",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://github.com/huginn/huginn"
  },
  "node-red/node-red": {
   "repo": "node-red/node-red",
-  "stars": 24032,
+  "stars": 24042,
   "license": "Apache-2.0",
   "pushed": "2026-12-23",
   "archived": false,
@@ -41,15 +41,15 @@
  },
  "open-webui/open-webui": {
   "repo": "open-webui/open-webui",
-  "stars": 162175,
+  "stars": 162354,
   "license": "NOASSERTION",
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://openwebui.com"
  },
  "Mintplex-Labs/anything-llm": {
   "repo": "Mintplex-Labs/anything-llm",
-  "stars": 69647,
+  "stars": 69729,
   "license": "MIT",
   "pushed": "2026-12-24",
   "archived": false,
@@ -57,25 +57,25 @@
  },
  "langgenius/dify": {
   "repo": "langgenius/dify",
-  "stars": 163758,
+  "stars": 163874,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://dify.ai"
  },
  "langflow-ai/langflow": {
   "repo": "langflow-ai/langflow",
-  "stars": 157530,
+  "stars": 157568,
   "license": "MIT",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "http://www.langflow.org"
  },
  "invoiceninja/invoiceninja": {
   "repo": "invoiceninja/invoiceninja",
-  "stars": 10800,
+  "stars": 10821,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://invoiceninja.com"
  },
@@ -83,69 +83,69 @@
   "repo": "akaunting/akaunting",
   "stars": 10413,
   "license": "NOASSERTION",
-  "pushed": "2026-12-18",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://akaunting.com"
  },
  "bigcapitalhq/bigcapital": {
   "repo": "bigcapitalhq/bigcapital",
-  "stars": 4354,
+  "stars": 4355,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://bigcapital.app"
  },
  "frappe/erpnext": {
   "repo": "frappe/erpnext",
-  "stars": 42513,
+  "stars": 42581,
   "license": "GPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://frappe.io/erpnext"
  },
  "odoo/odoo": {
   "repo": "odoo/odoo",
-  "stars": 56690,
+  "stars": 56728,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.odoo.com"
  },
  "Dolibarr/dolibarr": {
   "repo": "Dolibarr/dolibarr",
-  "stars": 8015,
+  "stars": 8020,
   "license": "GPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.dolibarr.org"
  },
  "paperless-ngx/paperless-ngx": {
   "repo": "paperless-ngx/paperless-ngx",
-  "stars": 49767,
+  "stars": 50015,
   "license": "GPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://docs.paperless-ngx.com/"
  },
  "clusterzx/paperless-ai": {
   "repo": "clusterzx/paperless-ai",
-  "stars": 6328,
+  "stars": 6350,
   "license": "MIT",
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://clusterzx.github.io/paperless-ai/"
  },
  "docusealco/docuseal": {
   "repo": "docusealco/docuseal",
-  "stars": 19414,
+  "stars": 19424,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-21",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.docuseal.com"
  },
  "documenso/documenso": {
   "repo": "documenso/documenso",
-  "stars": 16194,
+  "stars": 16215,
   "license": "AGPL-3.0",
   "pushed": "2026-12-24",
   "archived": false,
@@ -153,55 +153,55 @@
  },
  "Stirling-Tools/Stirling-PDF": {
   "repo": "Stirling-Tools/Stirling-PDF",
-  "stars": 99929,
+  "stars": 100117,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://stirling.com"
  },
  "twentyhq/twenty": {
   "repo": "twentyhq/twenty",
-  "stars": 62764,
+  "stars": 62888,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://twenty.com"
  },
  "espocrm/espocrm": {
   "repo": "espocrm/espocrm",
-  "stars": 3755,
+  "stars": 3761,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.espocrm.com"
  },
  "krayin/laravel-crm": {
   "repo": "krayin/laravel-crm",
-  "stars": 24432,
+  "stars": 24446,
   "license": "MIT",
-  "pushed": "2026-12-21",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://krayincrm.com"
  },
  "mautic/mautic": {
   "repo": "mautic/mautic",
-  "stars": 11287,
+  "stars": 11301,
   "license": "NOASSERTION",
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.mautic.org"
  },
  "knadh/listmonk": {
   "repo": "knadh/listmonk",
-  "stars": 24864,
+  "stars": 24894,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://listmonk.app"
  },
  "calcom/cal.diy": {
   "repo": "calcom/cal.diy",
-  "stars": 51116,
+  "stars": 51165,
   "license": "MIT",
   "pushed": "2026-12-25",
   "archived": false,
@@ -209,23 +209,23 @@
  },
  "medusajs/medusa": {
   "repo": "medusajs/medusa",
-  "stars": 37907,
+  "stars": 37949,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://medusajs.com"
  },
  "chatwoot/chatwoot": {
   "repo": "chatwoot/chatwoot",
-  "stars": 41961,
+  "stars": 42056,
   "license": "NOASSERTION",
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.chatwoot.com/help-center"
  },
  "zammad/zammad": {
   "repo": "zammad/zammad",
-  "stars": 6235,
+  "stars": 6238,
   "license": "AGPL-3.0",
   "pushed": "2026-12-23",
   "archived": false,
@@ -233,31 +233,31 @@
  },
  "frappe/helpdesk": {
   "repo": "frappe/helpdesk",
-  "stars": 3564,
+  "stars": 3567,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://frappe.io/helpdesk"
  },
  "inventree/InvenTree": {
   "repo": "inventree/InvenTree",
-  "stars": 8264,
+  "stars": 8280,
   "license": "MIT",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://docs.inventree.org"
  },
  "frePPLe/frepple": {
   "repo": "frePPLe/frepple",
-  "stars": 804,
+  "stars": 806,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://frepple.com"
  },
  "openboxes/openboxes": {
   "repo": "openboxes/openboxes",
-  "stars": 951,
+  "stars": 952,
   "license": "EPL-1.0",
   "pushed": "2026-12-23",
   "archived": false,
@@ -265,7 +265,7 @@
  },
  "frappe/hrms": {
   "repo": "frappe/hrms",
-  "stars": 9338,
+  "stars": 9352,
   "license": "GPL-3.0",
   "pushed": "2026-12-24",
   "archived": false,
@@ -281,79 +281,79 @@
  },
  "kimai/kimai": {
   "repo": "kimai/kimai",
-  "stars": 5235,
+  "stars": 5238,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.kimai.org"
  },
  "makeplane/plane": {
   "repo": "makeplane/plane",
-  "stars": 64703,
+  "stars": 64767,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "http://plane.so"
  },
  "metabase/metabase": {
   "repo": "metabase/metabase",
-  "stars": 51133,
+  "stars": 51169,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://metabase.com"
  },
  "apache/superset": {
   "repo": "apache/superset",
-  "stars": 76144,
+  "stars": 76161,
   "license": "Apache-2.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://superset.apache.org/"
  },
  "nocodb/nocodb": {
   "repo": "nocodb/nocodb",
-  "stars": 65845,
+  "stars": 65861,
   "license": "NOASSERTION",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://nocodb.com"
  },
  "appsmithorg/appsmith": {
   "repo": "appsmithorg/appsmith",
-  "stars": 41417,
+  "stars": 41434,
   "license": "Apache-2.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.appsmith.com"
  },
  "ToolJet/ToolJet": {
   "repo": "ToolJet/ToolJet",
-  "stars": 41418,
+  "stars": 41431,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://tooljet.com"
  },
  "opencats/OpenCATS": {
   "repo": "opencats/OpenCATS",
-  "stars": 803,
+  "stars": 804,
   "license": "NOASSERTION",
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "http://www.opencats.org"
  },
  "horilla-opensource/horilla": {
   "repo": "horilla/horilla-hr",
-  "stars": 1582,
+  "stars": 1584,
   "license": "LGPL-2.1",
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.horilla.com/"
  },
  "moodle/moodle": {
   "repo": "moodle/moodle",
-  "stars": 7742,
+  "stars": 7747,
   "license": "GPL-3.0",
   "pushed": "2026-12-15",
   "archived": false,
@@ -361,95 +361,95 @@
  },
  "matomo-org/matomo": {
   "repo": "matomo-org/matomo",
-  "stars": 22129,
+  "stars": 22134,
   "license": "GPL-3.0",
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://matomo.org/"
  },
  "TryGhost/Ghost": {
   "repo": "TryGhost/Ghost",
-  "stars": 56106,
+  "stars": 56107,
   "license": "MIT",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://ghost.org"
  },
  "WordPress/WordPress": {
   "repo": "WordPress/WordPress",
-  "stars": 21605,
+  "stars": 21611,
   "license": "NOASSERTION",
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://wordpress.org"
  },
  "opensourcepos/opensourcepos": {
   "repo": "opensourcepos/opensourcepos",
-  "stars": 4571,
+  "stars": 4577,
   "license": "NOASSERTION",
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "http://www.opensourcepos.org"
  },
  "Grashjs/cmms": {
   "repo": "Grashjs/cmms",
-  "stars": 909,
+  "stars": 908,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "archived": false,
   "homepage": "https://atlas-cmms.com"
  },
  "traccar/traccar": {
   "repo": "traccar/traccar",
-  "stars": 8437,
+  "stars": 8464,
   "license": "Apache-2.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.traccar.org"
  },
  "BookStackApp/BookStack": {
   "repo": "BookStackApp/BookStack",
-  "stars": 19188,
+  "stars": 19194,
   "license": "MIT",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "archived": false,
   "homepage": "https://codeberg.org/bookstack/bookstack"
  },
  "nextcloud/server": {
   "repo": "nextcloud/server",
-  "stars": 38040,
+  "stars": 38082,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://nextcloud.com"
  },
  "keycloak/keycloak": {
   "repo": "keycloak/keycloak",
-  "stars": 38757,
+  "stars": 38791,
   "license": "Apache-2.0",
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://www.keycloak.org"
  },
  "dani-garcia/vaultwarden": {
   "repo": "dani-garcia/vaultwarden",
-  "stars": 73353,
+  "stars": 73450,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-27",
   "archived": false,
   "homepage": "https://github.com/dani-garcia/vaultwarden"
  },
  "glpi-project/glpi": {
   "repo": "glpi-project/glpi",
-  "stars": 6782,
+  "stars": 6786,
   "license": "GPL-3.0",
-  "pushed": "2026-12-23",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://glpi-project.org"
  },
  "grokability/snipe-it": {
   "repo": "grokability/snipe-it",
-  "stars": 15432,
+  "stars": 15434,
   "license": "AGPL-3.0",
   "pushed": "2026-12-25",
   "archived": false,
@@ -457,23 +457,23 @@
  },
  "louislam/uptime-kuma": {
   "repo": "louislam/uptime-kuma",
-  "stars": 95950,
+  "stars": 96016,
   "license": "MIT",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://uptime.kuma.pet"
  },
  "grafana/grafana": {
   "repo": "grafana/grafana",
-  "stars": 78592,
+  "stars": 78630,
   "license": "AGPL-3.0",
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "archived": false,
   "homepage": "https://grafana.com"
  },
  "enescingoz/awesome-n8n-templates": {
   "repo": "enescingoz/awesome-n8n-templates",
-  "stars": 26980,
+  "stars": 27012,
   "license": "NOASSERTION",
   "pushed": "2026-09-12",
   "archived": false,
@@ -481,7 +481,7 @@
  },
  "Zie619/n8n-workflows": {
   "repo": "Zie619/n8n-workflows",
-  "stars": 57707,
+  "stars": 57710,
   "license": "MIT",
   "pushed": "2026-06-24",
   "archived": false,

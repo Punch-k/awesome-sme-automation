@@ -73,7 +73,7 @@ One system for sales, purchasing, stock, accounting and HR. Bigger setup, bigges
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
 | **[Odoo (Community)](https://www.odoo.com)**<br>Modular business apps: CRM, sales, purchase, inventory, accounting, website | A growing retailer starts with CRM and inventory and adds modules as it grows. | + Polished apps that work together<br>+ Huge module ecosystem<br>+ Large partner network | − Several key modules are Enterprise-only (paid)<br>− Customisation can get expensive | NetSuite, Microsoft Dynamics | check terms<br>★ 56.7k<br>2026-12 |
-| **[ERPNext](https://frappe.io/erpnext)**<br>Full ERP: CRM, selling, buying, stock, manufacturing, accounting, projects | A 50-person distributor runs quotes, purchasing, stock, invoicing and HR in one system. | + GPL licence, genuinely full ERP<br>+ Active community and partner ecosystem<br>+ No per-user fees when self-hosted | − Real implementation project, weeks not hours<br>− Learning curve for staff | NetSuite, SAP Business One | GPL-3.0<br>★ 42.5k<br>2026-12 |
+| **[ERPNext](https://frappe.io/erpnext)**<br>Full ERP: CRM, selling, buying, stock, manufacturing, accounting, projects | A 50-person distributor runs quotes, purchasing, stock, invoicing and HR in one system. | + GPL licence, genuinely full ERP<br>+ Active community and partner ecosystem<br>+ No per-user fees when self-hosted | − Real implementation project, weeks not hours<br>− Learning curve for staff | NetSuite, SAP Business One | GPL-3.0<br>★ 42.6k<br>2026-12 |
 | **[Dolibarr](https://www.dolibarr.org)**<br>ERP and CRM for small companies: proposals, orders, invoices, stock, projects | A small trades business manages proposals, orders, invoices and stock without heavy setup. | + GPL licence, light and modular<br>+ Quick to start<br>+ Runs on cheap hosting | − Dated interface<br>− Fewer integrations | Zoho One | GPL-3.0<br>★ 8.0k<br>2026-12 |
 
 ## People and HR
@@ -84,7 +84,7 @@ Job openings, candidate pipelines, interviews and offers, before someone becomes
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[OpenCATS](http://www.opencats.org)**<br>Dedicated applicant tracking: job orders, candidate pipeline, careers page and email templates | A small firm runs every opening in one pipeline, from careers-page application to interview and offer, instead of inboxes and spreadsheets. | + Built for recruiting, not a plugin<br>+ Self-hosted, candidate data stays in-house<br>+ Active again with 2026 releases | − Old PHP codebase, interface shows its age<br>− Split licence: MPL 2.0 plus older CATS licence, read it before product use<br>− Security fixes are yours to install promptly | Greenhouse, Workable | check terms<br>★ 803<br>2026-12 |
+| **[OpenCATS](http://www.opencats.org)**<br>Dedicated applicant tracking: job orders, candidate pipeline, careers page and email templates | A small firm runs every opening in one pipeline, from careers-page application to interview and offer, instead of inboxes and spreadsheets. | + Built for recruiting, not a plugin<br>+ Self-hosted, candidate data stays in-house<br>+ Active again with 2026 releases | − Old PHP codebase, interface shows its age<br>− Split licence: MPL 2.0 plus older CATS licence, read it before product use<br>− Security fixes are yours to install promptly | Greenhouse, Workable | check terms<br>★ 804<br>2026-12 |
 
 ### HR records, onboarding and time
 
@@ -92,7 +92,7 @@ Employee records, onboarding, leave, attendance, timesheets and approvals.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Frappe HR](https://frappe.io/hr)**<br>HR and payroll: leave, attendance, expenses, payroll | Leave, attendance, expense claims and payroll for a 40-person company. | + GPL licence<br>+ Payroll included<br>+ Integrates with ERPNext | − Payroll rules need local configuration<br>− Learning curve | BambooHR, Gusto (HR side) | GPL-3.0<br>★ 9.3k<br>2026-12 |
+| **[Frappe HR](https://frappe.io/hr)**<br>HR and payroll: leave, attendance, expenses, payroll | Leave, attendance, expense claims and payroll for a 40-person company. | + GPL licence<br>+ Payroll included<br>+ Integrates with ERPNext | − Payroll rules need local configuration<br>− Learning curve | BambooHR, Gusto (HR side) | GPL-3.0<br>★ 9.4k<br>2026-12 |
 | **[Kimai](https://www.kimai.org)**<br>Time tracking and timesheets, with invoice exports | Consultants log hours per client and export them for invoicing. | + AGPL licence<br>+ Simple, multi-user time tracking<br>+ Plugins and exports | − Some plugins are paid<br>− Time tracking only | Harvest, Toggl | AGPL-3.0<br>★ 5.2k<br>2026-12 |
 | **[OrangeHRM](https://github.com/orangehrm/orangehrm)**<br>Employee records, leave, time and recruitment | Keep employee records, leave and recruitment in one place. | + GPL licence, widely used<br>+ Covers core HR<br>+ Self-hostable | − Some modules only in the paid edition<br>− Dated interface | BambooHR | GPL-3.0<br>★ 1.2k<br>2026-12 |
 
@@ -148,7 +148,7 @@ Leads, accounts, deals, follow-ups and sales reporting.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Twenty](https://twenty.com)**<br>Modern CRM with pipelines, an API and workflow automation | A B2B startup tracks leads and deals in a clean CRM and automates follow-ups. | + Modern interface, API-first<br>+ Built-in workflows<br>+ Self-hostable | − Younger: fewer integrations than Salesforce or HubSpot<br>− Check licence terms for commercial use | Salesforce, HubSpot CRM | check terms<br>★ 62.8k<br>2026-12<br>**AI** |
+| **[Twenty](https://twenty.com)**<br>Modern CRM with pipelines, an API and workflow automation | A B2B startup tracks leads and deals in a clean CRM and automates follow-ups. | + Modern interface, API-first<br>+ Built-in workflows<br>+ Self-hostable | − Younger: fewer integrations than Salesforce or HubSpot<br>− Check licence terms for commercial use | Salesforce, HubSpot CRM | check terms<br>★ 62.9k<br>2026-12<br>**AI** |
 | **[Krayin CRM](https://krayincrm.com)**<br>Lead, pipeline and sales management | A small sales team runs a simple lead pipeline. | + MIT licence<br>+ Simple and extendable (Laravel)<br>+ Self-hostable | − Smaller ecosystem<br>− Basic reporting | Pipedrive | MIT<br>★ 24.4k<br>2026-12 |
 | **[EspoCRM](https://www.espocrm.com)**<br>CRM: leads, accounts, opportunities, email and workflows | A services firm manages accounts, opportunities and email in a customisable CRM. | + AGPL licence, mature<br>+ Highly customisable<br>+ Light to host | − Advanced extensions are paid<br>− Interface less modern | Zoho CRM | AGPL-3.0<br>★ 3.8k<br>2026-12 |
 
@@ -158,7 +158,7 @@ Appointments, online store, checkout and in-person sales.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Cal (cal.diy)](https://cal.diy)**<br>Online booking pages and scheduling | Prospects book discovery calls from a link that respects your calendar. | + MIT licence<br>+ Booking pages and team scheduling<br>+ Self-hostable | − Project packaging recently changed (now cal.diy): check which features are included<br>− Calendar integrations need setup | Calendly | MIT<br>★ 51.1k<br>2026-12 |
+| **[Cal (cal.diy)](https://cal.diy)**<br>Online booking pages and scheduling | Prospects book discovery calls from a link that respects your calendar. | + MIT licence<br>+ Booking pages and team scheduling<br>+ Self-hostable | − Project packaging recently changed (now cal.diy): check which features are included<br>− Calendar integrations need setup | Calendly | MIT<br>★ 51.2k<br>2026-12 |
 | **[Medusa](https://medusajs.com)**<br>Commerce engine: products, carts, orders and inventory | A brand runs its online store back end (products, orders, inventory) on its own stack. | + Flexible, modular commerce engine<br>+ API-first<br>+ Large community | − Developer-heavy: you build or pick a storefront<br>− Check licence terms | Shopify Plus (back end) | check terms<br>★ 37.9k<br>2026-12 |
 | **[Open Source POS](http://www.opensourcepos.org)**<br>Point of sale and inventory for retail: sales, stock, customers, suppliers and reports | A small shop rings up sales, tracks stock and sees daily takings without per-register fees. | + Complete POS, not just a checkout screen<br>+ Inventory and customer records included<br>+ Self-hosted on PHP and MySQL | − Smaller community than commercial POS<br>− Payment hardware and gateway setup needs work<br>− Licence shown as check terms by GitHub, read it before product use | Square POS, Lightspeed | check terms<br>★ 4.6k<br>2026-12 |
 
@@ -168,7 +168,7 @@ One inbox for chat, email and messaging, with tickets and SLAs.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Chatwoot](https://www.chatwoot.com/help-center)**<br>One shared inbox for website chat, email and messaging channels, with AI assistance options | Website chat, email and messaging all land in one shared inbox with canned replies and AI help. | + True omni-channel inbox<br>+ Mature, widely used<br>+ AI assistance options | − Some features in paid editions<br>− Check licence terms | Intercom, Zendesk | check terms<br>★ 42.0k<br>2026-12<br>**AI** |
+| **[Chatwoot](https://www.chatwoot.com/help-center)**<br>One shared inbox for website chat, email and messaging channels, with AI assistance options | Website chat, email and messaging all land in one shared inbox with canned replies and AI help. | + True omni-channel inbox<br>+ Mature, widely used<br>+ AI assistance options | − Some features in paid editions<br>− Check licence terms | Intercom, Zendesk | check terms<br>★ 42.1k<br>2026-12<br>**AI** |
 | **[Zammad](https://zammad.org)**<br>Helpdesk ticketing across email, chat, phone and social | Support requests from email, phone and chat become tickets with owners and SLAs. | + AGPL licence, mature ticketing<br>+ Multi-channel<br>+ Good reporting | − Fairly heavy to self-host<br>− Less suited to live chat sales | Zendesk, Freshdesk | AGPL-3.0<br>★ 6.2k<br>2026-12 |
 | **[Helpdesk (Frappe)](https://frappe.io/helpdesk)**<br>Ticketing with SLAs and a knowledge base | Ticketing with SLAs and a knowledge base, linked to ERPNext customers. | + AGPL licence<br>+ Modern interface<br>+ Fits the Frappe/ERPNext suite | − Best inside the Frappe ecosystem<br>− Smaller community | Freshdesk | AGPL-3.0<br>★ 3.6k<br>2026-12 |
 
@@ -193,8 +193,8 @@ Stock, purchasing, warehouse and planning for companies that move physical goods
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
 | **[InvenTree](https://docs.inventree.org)**<br>Inventory, parts, stock locations, purchase and sales orders | A hardware maker tracks parts, stock locations, purchase orders and builds. | + MIT licence<br>+ Strong parts, BOM and stock control<br>+ API and plugins | − Geared to parts and manufacturing<br>− No demand forecasting | Fishbowl, spreadsheets | MIT<br>★ 8.3k<br>2026-12 |
-| **[OpenBoxes](https://openboxes.com)**<br>Warehouse and inventory management with stock movement tracking (built for health supply chains) | A distributor tracks lots, expiry dates and stock movements across warehouses. | + EPL licence, proven in health supply chains<br>+ Lot and expiry tracking<br>+ Multi-location | − Niche focus<br>− Java/Grails stack to maintain | Entry-level WMS | EPL-1.0<br>★ 951<br>2026-12 |
-| **[frePPLe](https://frepple.com)**<br>Demand forecasting, inventory planning and production planning | A manufacturer forecasts demand and plans purchasing and production against capacity. | + Real planning engine: forecasting, MRP, capacity<br>+ Open-source community edition<br>+ Excel-friendly | − Steep learning curve<br>− Some features only in the paid edition | Kinaxis, o9 (planning) | check terms<br>★ 804<br>2026-12 |
+| **[OpenBoxes](https://openboxes.com)**<br>Warehouse and inventory management with stock movement tracking (built for health supply chains) | A distributor tracks lots, expiry dates and stock movements across warehouses. | + EPL licence, proven in health supply chains<br>+ Lot and expiry tracking<br>+ Multi-location | − Niche focus<br>− Java/Grails stack to maintain | Entry-level WMS | EPL-1.0<br>★ 952<br>2026-12 |
+| **[frePPLe](https://frepple.com)**<br>Demand forecasting, inventory planning and production planning | A manufacturer forecasts demand and plans purchasing and production against capacity. | + Real planning engine: forecasting, MRP, capacity<br>+ Open-source community edition<br>+ Excel-friendly | − Steep learning curve<br>− Some features only in the paid edition | Kinaxis, o9 (planning) | check terms<br>★ 806<br>2026-12 |
 
 ### Maintenance, assets and fleet
 
@@ -202,8 +202,8 @@ Work orders, preventive maintenance, equipment, vehicles and GPS tracking.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Traccar](https://www.traccar.org)**<br>GPS tracking server for vehicles and assets, with alerts, reports and API | A fleet operator sees every truck live, gets geofence and speeding alerts, and exports trip reports. | + Apache-2.0, supports 200+ device protocols<br>+ Real-time tracking, alerts and REST API<br>+ Self-hosted, location data stays in-house | − You supply and install GPS devices or apps<br>− Maps, storage and scaling are yours to run<br>− Driver privacy rules must be handled | Samsara, Verizon Connect | Apache-2.0<br>★ 8.4k<br>2026-12 |
-| **[Atlas CMMS](https://atlas-cmms.com)**<br>Maintenance management: work orders, preventive maintenance, assets, parts and mobile app | A workshop schedules preventive maintenance, assigns work orders and tracks parts before breakdowns stop jobs. | + AGPL-3.0, Docker self-host<br>+ Web and mobile for technicians<br>+ Work orders, assets and inventory together | − Younger project, evaluate production readiness<br>− White labelling and advanced features need a commercial licence<br>− PostgreSQL and object storage to run | Fiix, UpKeep | AGPL-3.0<br>★ 909<br>2026-12 |
+| **[Traccar](https://www.traccar.org)**<br>GPS tracking server for vehicles and assets, with alerts, reports and API | A fleet operator sees every truck live, gets geofence and speeding alerts, and exports trip reports. | + Apache-2.0, supports 200+ device protocols<br>+ Real-time tracking, alerts and REST API<br>+ Self-hosted, location data stays in-house | − You supply and install GPS devices or apps<br>− Maps, storage and scaling are yours to run<br>− Driver privacy rules must be handled | Samsara, Verizon Connect | Apache-2.0<br>★ 8.5k<br>2026-12 |
+| **[Atlas CMMS](https://atlas-cmms.com)**<br>Maintenance management: work orders, preventive maintenance, assets, parts and mobile app | A workshop schedules preventive maintenance, assigns work orders and tracks parts before breakdowns stop jobs. | + AGPL-3.0, Docker self-host<br>+ Web and mobile for technicians<br>+ Work orders, assets and inventory together | − Younger project, evaluate production readiness<br>− White labelling and advanced features need a commercial licence<br>− PostgreSQL and object storage to run | Fiix, UpKeep | AGPL-3.0<br>★ 908<br>2026-12 |
 
 ### Projects and work management
 
@@ -211,7 +211,7 @@ Projects, tasks, delivery tracking and team workload.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Plane](http://plane.so)**<br>Projects, issues, cycles and docs | A team plans projects, tasks and sprints without per-seat fees. | + AGPL licence, modern<br>+ Issues, cycles and docs<br>+ Self-hostable | − Some features in paid editions<br>− Younger than Jira | Jira, Asana, ClickUp | AGPL-3.0<br>★ 64.7k<br>2026-12 |
+| **[Plane](http://plane.so)**<br>Projects, issues, cycles and docs | A team plans projects, tasks and sprints without per-seat fees. | + AGPL licence, modern<br>+ Issues, cycles and docs<br>+ Self-hostable | − Some features in paid editions<br>− Younger than Jira | Jira, Asana, ClickUp | AGPL-3.0<br>★ 64.8k<br>2026-12 |
 
 ## Admin and office
 
@@ -221,8 +221,8 @@ Paperless back office: capture, file, search, sign and archive.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Stirling-PDF](https://stirling.com)**<br>Merge, split, convert, OCR and edit PDFs in the browser | Merge delivery notes, split scanned batches, OCR and compress PDFs without uploading them anywhere. | + Dozens of PDF tools in one place<br>+ Runs locally, files stay private<br>+ Very popular, active | − Not a document management system<br>− Check licence terms | Adobe Acrobat | check terms<br>★ 99.9k<br>2026-12 |
-| **[Paperless-ngx](https://docs.paperless-ngx.com/)**<br>Scan, OCR, tag and archive every document so it is searchable | Every bill, receipt and contract is scanned or emailed in, read by OCR, tagged and searchable in seconds. | + GPL licence, excellent OCR and search<br>+ Email and scanner intake<br>+ Large community | − You manage storage and backups<br>− Needs initial tagging rules | Filing cabinets, Dropbox folders | GPL-3.0<br>★ 49.8k<br>2026-12 |
+| **[Stirling-PDF](https://stirling.com)**<br>Merge, split, convert, OCR and edit PDFs in the browser | Merge delivery notes, split scanned batches, OCR and compress PDFs without uploading them anywhere. | + Dozens of PDF tools in one place<br>+ Runs locally, files stay private<br>+ Very popular, active | − Not a document management system<br>− Check licence terms | Adobe Acrobat | check terms<br>★ 100.1k<br>2026-12 |
+| **[Paperless-ngx](https://docs.paperless-ngx.com/)**<br>Scan, OCR, tag and archive every document so it is searchable | Every bill, receipt and contract is scanned or emailed in, read by OCR, tagged and searchable in seconds. | + GPL licence, excellent OCR and search<br>+ Email and scanner intake<br>+ Large community | − You manage storage and backups<br>− Needs initial tagging rules | Filing cabinets, Dropbox folders | GPL-3.0<br>★ 50.0k<br>2026-12 |
 | **[DocuSeal](https://www.docuseal.com)**<br>Create fillable forms and collect e-signatures | Send NDAs and service agreements for signature from a template. | + AGPL licence<br>+ Easy form builder with an API<br>+ Self-hostable | − Legal validity of e-signatures varies by country<br>− Some features in paid plans | DocuSign | AGPL-3.0<br>★ 19.4k<br>2026-12 |
 | **[Documenso](https://documenso.com)**<br>Send documents for e-signature with signing workflows | Contract signing with an audit trail, embedded in your own workflow through the API. | + AGPL licence<br>+ Modern interface and API<br>+ Self-hostable | − Younger product<br>− Some features in paid cloud plans | DocuSign | AGPL-3.0<br>★ 16.2k<br>2026-12 |
 | **[Paperless-AI](https://clusterzx.github.io/paperless-ai/)**<br>AI that titles, tags and files documents in Paperless-ngx, with chat over the archive | New documents are titled, tagged and assigned to a correspondent automatically, and staff can ask questions of the archive. | + MIT licence<br>+ Removes manual filing<br>+ Works with local models | − Requires Paperless-ngx<br>− AI tags still need spot checks | Manual document filing | MIT<br>★ 6.3k<br>2026-12<br>**AI** |
@@ -233,7 +233,7 @@ SOPs, wiki, shared files and internal knowledge staff can actually find.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Nextcloud](https://nextcloud.com)**<br>Files, sharing, calendar, contacts and collaboration on your own server | Staff share files, calendars and documents internally, with data on company infrastructure. | + AGPL-3.0, complete collaboration suite<br>+ Apps for files, talk, calendar and office<br>+ Self-host or managed providers | − Heavier to run well at scale<br>− Office editing and performance need tuning<br>− Backups and updates are critical, it holds company files | Google Workspace, Microsoft 365, Dropbox | AGPL-3.0<br>★ 38.0k<br>2026-12 |
+| **[Nextcloud](https://nextcloud.com)**<br>Files, sharing, calendar, contacts and collaboration on your own server | Staff share files, calendars and documents internally, with data on company infrastructure. | + AGPL-3.0, complete collaboration suite<br>+ Apps for files, talk, calendar and office<br>+ Self-host or managed providers | − Heavier to run well at scale<br>− Office editing and performance need tuning<br>− Backups and updates are critical, it holds company files | Google Workspace, Microsoft 365, Dropbox | AGPL-3.0<br>★ 38.1k<br>2026-12 |
 | **[BookStack](https://codeberg.org/bookstack/bookstack)**<br>Team wiki and documentation organised as shelves, books, chapters and pages | SOPs, onboarding guides and service manuals live in one searchable wiki instead of shared-drive folders. | + MIT licence, simple to run<br>+ Clear structure people actually maintain<br>+ Full-text search and permissions | − No real-time co-editing like Notion<br>− PHP and MariaDB stack<br>− Development has moved to Codeberg, GitHub is a mirror | Confluence, Notion | MIT<br>★ 19.2k<br>2026-12 |
 
 ## Technology and security
@@ -244,7 +244,7 @@ Single sign-on, user access, MFA and team password vaults.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Vaultwarden](https://github.com/dani-garcia/vaultwarden)**<br>Team password vault compatible with Bitwarden clients, self-hosted | Shared logins for suppliers, banking portals and social accounts live in one encrypted team vault. | + AGPL-3.0, lightweight single service<br>+ Works with Bitwarden apps and extensions<br>+ Organizations and collections for sharing | − Not affiliated with Bitwarden, Inc.<br>− You are responsible for backup and recovery<br>− Lose the master password and data is gone | 1Password, LastPass, Bitwarden cloud | AGPL-3.0<br>★ 73.4k<br>2026-12 |
+| **[Vaultwarden](https://github.com/dani-garcia/vaultwarden)**<br>Team password vault compatible with Bitwarden clients, self-hosted | Shared logins for suppliers, banking portals and social accounts live in one encrypted team vault. | + AGPL-3.0, lightweight single service<br>+ Works with Bitwarden apps and extensions<br>+ Organizations and collections for sharing | − Not affiliated with Bitwarden, Inc.<br>− You are responsible for backup and recovery<br>− Lose the master password and data is gone | 1Password, LastPass, Bitwarden cloud | AGPL-3.0<br>★ 73.5k<br>2026-12 |
 | **[Keycloak](https://www.keycloak.org)**<br>Identity and single sign-on: OIDC, OAuth2, SAML, MFA, user federation and realms | One login for CRM, HR, wiki and internal tools, with MFA and central access control when staff leave. | + Apache-2.0, no paid edition<br>+ Standards-based SSO for workforce and customers<br>+ Mature, widely deployed | − Java service, more moving parts than a simple login<br>− Theme and flow customisation takes work<br>− Authorization per app still has to be designed | Okta, Auth0, Entra ID | Apache-2.0<br>★ 38.8k<br>2026-12 |
 
 ### IT helpdesk and asset register
@@ -273,9 +273,9 @@ The glue: connect your apps, schedule jobs, add AI steps. Start here if you want
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[n8n](https://n8n.io)**<br>Visual workflows across hundreds of apps, with schedules, webhooks and AI agent steps | A 10-person agency syncs new deals from the CRM to invoicing, Slack and a Google Sheet, and has an AI agent draft first replies to inbound leads. | + Very large integration library and template gallery<br>+ Self-host or use their cloud<br>+ Native AI agent and LLM steps | − Fair-code licence limits reselling it as a service<br>− Self-hosting means you own updates and backups<br>− Big flows get hard to debug | Zapier, Make | check terms<br>★ 215.6k<br>2026-12<br>**AI** |
+| **[n8n](https://n8n.io)**<br>Visual workflows across hundreds of apps, with schedules, webhooks and AI agent steps | A 10-person agency syncs new deals from the CRM to invoicing, Slack and a Google Sheet, and has an AI agent draft first replies to inbound leads. | + Very large integration library and template gallery<br>+ Self-host or use their cloud<br>+ Native AI agent and LLM steps | − Fair-code licence limits reselling it as a service<br>− Self-hosting means you own updates and backups<br>− Big flows get hard to debug | Zapier, Make | check terms<br>★ 215.8k<br>2026-12<br>**AI** |
 | **[Huginn](https://github.com/huginn/huginn)**<br>Agents that watch websites, feeds and inboxes and act when something changes | Alert the sales team when a competitor changes a price page or a tender is posted. | + MIT licence, mature<br>+ Excellent for monitoring and alerting<br>+ Fully self-hosted | − Dated interface<br>− Fewer modern SaaS integrations<br>− Ruby stack to maintain | IFTTT | MIT<br>★ 50.9k<br>2026-12 |
-| **[Activepieces](https://www.activepieces.com)**<br>No-code automation flows with AI agents and MCP servers | An office manager builds form-to-CRM-to-email flows without code, and exposes them to AI assistants through MCP. | + Simple, friendly builder<br>+ Hundreds of MCP servers for AI agents<br>+ Open-source core | − Fewer integrations than n8n<br>− Some features only in paid editions | Zapier | check terms<br>★ 26.3k<br>2026-12<br>**AI** |
+| **[Activepieces](https://www.activepieces.com)**<br>No-code automation flows with AI agents and MCP servers | An office manager builds form-to-CRM-to-email flows without code, and exposes them to AI assistants through MCP. | + Simple, friendly builder<br>+ Hundreds of MCP servers for AI agents<br>+ Open-source core | − Fewer integrations than n8n<br>− Some features only in paid editions | Zapier | check terms<br>★ 26.4k<br>2026-12<br>**AI** |
 | **[Node-RED](http://nodered.org)**<br>Event-driven flows for devices, APIs and alerts | A small manufacturer sends a text when a machine sensor or warehouse freezer goes out of range. | + Apache-2.0, lightweight<br>+ Great for devices, APIs and events<br>+ Huge library of community nodes | − Interface is technical<br>− Fewer ready-made business-app connectors | Custom integration scripts | Apache-2.0<br>★ 24.0k<br>2026-12 |
 | **[Windmill](https://windmill.dev)**<br>Turns scripts into scheduled workflows, internal apps and AI agents | An ops analyst turns Python scripts (price checks, report builds) into scheduled jobs with a simple UI for colleagues. | + Code-first: Python, TypeScript, SQL<br>+ Fast, with schedules, approvals and apps in one place<br>+ Self-hostable | − Needs someone who can code<br>− More than a non-technical team needs | Retool Workflows, Airflow | check terms<br>★ 19.3k<br>2026-12<br>**AI** |
 
@@ -285,10 +285,10 @@ Private assistants over your own documents, and visual builders for AI workflows
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Dify](https://dify.ai)**<br>Build AI assistants, RAG pipelines and agent workflows, then publish them as apps or APIs | Build a quote-drafting assistant that reads the price list and publish it as an internal app. | + Complete AI app platform: RAG, workflows, agents<br>+ Publish as web apps or APIs<br>+ Large community | − Licence restricts some multi-tenant SaaS uses<br>− Heavier stack to self-host | Custom GPTs, Copilot Studio | check terms<br>★ 163.8k<br>2026-12<br>**AI** |
-| **[Open WebUI](https://openwebui.com)**<br>A private ChatGPT-style assistant on local (Ollama) or hosted models, with document chat | Give every employee a ChatGPT-style assistant that runs on the company's own server. | + Easy multi-user chat with local or hosted models<br>+ Document chat built in<br>+ Keeps data in-house | − Quality depends on the model and your hardware<br>− Check licence terms for branding conditions | ChatGPT Team | check terms<br>★ 162.2k<br>2026-12<br>**AI** |
-| **[Langflow](http://www.langflow.org)**<br>Visual builder for AI agents and workflows, deployable as APIs | A developer prototypes an email-triage agent visually, then serves it as an API. | + MIT licence<br>+ Visual and flexible<br>+ Deploy flows as APIs | − Developer-oriented<br>− Flows can need updates between versions | Custom AI development | MIT<br>★ 157.5k<br>2026-12<br>**AI** |
-| **[AnythingLLM](https://anythingllm.com)**<br>A private assistant that answers from your company documents, with agents | Staff ask 'what is our return policy for distributors?' and get answers with sources from company files. | + MIT licence, desktop and server versions<br>+ Point-and-click document Q&A<br>+ Works with local models | − Answers are only as good as the documents loaded<br>− Retrieval needs tuning for large archives | ChatGPT Enterprise knowledge base | MIT<br>★ 69.6k<br>2026-12<br>**AI** |
+| **[Dify](https://dify.ai)**<br>Build AI assistants, RAG pipelines and agent workflows, then publish them as apps or APIs | Build a quote-drafting assistant that reads the price list and publish it as an internal app. | + Complete AI app platform: RAG, workflows, agents<br>+ Publish as web apps or APIs<br>+ Large community | − Licence restricts some multi-tenant SaaS uses<br>− Heavier stack to self-host | Custom GPTs, Copilot Studio | check terms<br>★ 163.9k<br>2026-12<br>**AI** |
+| **[Open WebUI](https://openwebui.com)**<br>A private ChatGPT-style assistant on local (Ollama) or hosted models, with document chat | Give every employee a ChatGPT-style assistant that runs on the company's own server. | + Easy multi-user chat with local or hosted models<br>+ Document chat built in<br>+ Keeps data in-house | − Quality depends on the model and your hardware<br>− Check licence terms for branding conditions | ChatGPT Team | check terms<br>★ 162.4k<br>2026-12<br>**AI** |
+| **[Langflow](http://www.langflow.org)**<br>Visual builder for AI agents and workflows, deployable as APIs | A developer prototypes an email-triage agent visually, then serves it as an API. | + MIT licence<br>+ Visual and flexible<br>+ Deploy flows as APIs | − Developer-oriented<br>− Flows can need updates between versions | Custom AI development | MIT<br>★ 157.6k<br>2026-12<br>**AI** |
+| **[AnythingLLM](https://anythingllm.com)**<br>A private assistant that answers from your company documents, with agents | Staff ask 'what is our return policy for distributors?' and get answers with sources from company files. | + MIT licence, desktop and server versions<br>+ Point-and-click document Q&A<br>+ Works with local models | − Answers are only as good as the documents loaded<br>− Retrieval needs tuning for large archives | ChatGPT Enterprise knowledge base | MIT<br>★ 69.7k<br>2026-12<br>**AI** |
 
 ### Data, dashboards and internal tools
 
@@ -296,11 +296,11 @@ See the numbers and build simple internal apps on top of them.
 
 | Tool | Use case | Advantages | Disadvantages | Replaces | Status |
 |---|---|---|---|---|---|
-| **[Apache Superset](https://superset.apache.org/)**<br>BI dashboards and data exploration | An analyst builds detailed dashboards across several data sources. | + Apache-2.0<br>+ Powerful charts and SQL<br>+ Scales well | − More technical than Metabase<br>− Heavier setup | Tableau, Looker | Apache-2.0<br>★ 76.1k<br>2026-12 |
-| **[NocoDB](https://nocodb.com)**<br>A spreadsheet-style database on top of your data, with an API | Turn a messy supplier spreadsheet into a shared database with forms and an API. | + Airtable-style interface<br>+ Works on top of your own database<br>+ API out of the box | − Check licence terms<br>− Not a full app builder | Airtable | check terms<br>★ 65.8k<br>2026-12 |
-| **[Metabase](https://metabase.com)**<br>Dashboards and questions on your business data, no SQL required | The owner sees sales, margin and stock dashboards from the company database every Monday. | + Easiest BI for non-technical users<br>+ Alerts and scheduled reports<br>+ Large community | − Embedding, SSO and some features are paid<br>− Check licence terms | Tableau, Power BI (basic) | check terms<br>★ 51.1k<br>2026-12 |
-| **[ToolJet](https://tooljet.com)**<br>Build internal tools and workflows on your data | Build internal approval workflows and dashboards, with AI help generating the app. | + AGPL licence<br>+ AI-assisted app building<br>+ Many connectors | − Technical setup<br>− Some features in paid editions | Retool | AGPL-3.0<br>★ 41.4k<br>2026-12<br>**AI** |
+| **[Apache Superset](https://superset.apache.org/)**<br>BI dashboards and data exploration | An analyst builds detailed dashboards across several data sources. | + Apache-2.0<br>+ Powerful charts and SQL<br>+ Scales well | − More technical than Metabase<br>− Heavier setup | Tableau, Looker | Apache-2.0<br>★ 76.2k<br>2026-12 |
+| **[NocoDB](https://nocodb.com)**<br>A spreadsheet-style database on top of your data, with an API | Turn a messy supplier spreadsheet into a shared database with forms and an API. | + Airtable-style interface<br>+ Works on top of your own database<br>+ API out of the box | − Check licence terms<br>− Not a full app builder | Airtable | check terms<br>★ 65.9k<br>2026-12 |
+| **[Metabase](https://metabase.com)**<br>Dashboards and questions on your business data, no SQL required | The owner sees sales, margin and stock dashboards from the company database every Monday. | + Easiest BI for non-technical users<br>+ Alerts and scheduled reports<br>+ Large community | − Embedding, SSO and some features are paid<br>− Check licence terms | Tableau, Power BI (basic) | check terms<br>★ 51.2k<br>2026-12 |
 | **[Appsmith](https://www.appsmith.com)**<br>Build admin panels, internal tools and dashboards on your databases and APIs | Build an order-lookup and returns-approval tool on the existing database. | + Apache-2.0<br>+ Many database and API connectors<br>+ Self-hostable | − Needs some JavaScript<br>− Maintenance as apps grow | Retool | Apache-2.0<br>★ 41.4k<br>2026-12 |
+| **[ToolJet](https://tooljet.com)**<br>Build internal tools and workflows on your data | Build internal approval workflows and dashboards, with AI help generating the app. | + AGPL licence<br>+ AI-assisted app building<br>+ Many connectors | − Technical setup<br>− Some features in paid editions | Retool | AGPL-3.0<br>★ 41.4k<br>2026-12<br>**AI** |
 
 ## Starter stacks
 
@@ -328,7 +328,7 @@ These no longer meet the ready-to-use bar and are excluded from the lists above 
 
 | Project | Reason |
 |---|---|
-| [n8n-workflows](https://github.com/Zie619/n8n-workflows) | no commits for 185 days |
+| [n8n-workflows](https://github.com/Zie619/n8n-workflows) | no commits for 187 days |
 
 ## How tools are chosen
 
@@ -336,7 +336,7 @@ These no longer meet the ready-to-use bar and are excluded from the lists above 
 - Self-hostable, so you can keep your data, with a documented install.
 - Maintained (see the bar above) and with a visible licence.
 - Advantages and disadvantages are written for an SME decision-maker: cost, setup effort, lock-in and licence limits.
-- Excluded on 2026-12-26: Flowise (repository archived), Automatisch (no recent commits).
+- Excluded on 2026-12-28: Flowise (repository archived), Automatisch (no recent commits).
 
 **Contributing:** add an entry to `catalog.json` and `data/notes.json`, run `python scripts/build.py`, and open a pull request.
 Include a real use case and at least one honest disadvantage.
@@ -345,4 +345,4 @@ Include a real use case and at least one honest disadvantage.
 compliance (for example payroll or e-signature rules in your country) before going live.
 
 ---
-Last refreshed: 2026-12-26 · 59 tools · Maintained by [Prapanch Kokkalemada](https://punch-k.github.io/Portfolio/)
+Last refreshed: 2026-12-28 · 59 tools · Maintained by [Prapanch Kokkalemada](https://punch-k.github.io/Portfolio/)
