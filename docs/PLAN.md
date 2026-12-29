@@ -308,10 +308,14 @@ Commit only to Punch-k/awesome-sme-automation:
 - docs/LICENCE-REGISTER.md, format plus current catalog verdicts
 - No app code yet, until Slice 0 decisions are answered
 
-## 11. Slice status update (2026-12-27)
+## 11. Slice status update (2026-12-28)
 
 Done: workspace UI wired to FastAPI same-origin with local-demo fallback;
 candidate->employee->payroll-approve and deal->invoice->paid flows persist
 in the database with audit events; hire/win idempotent; object allowlist.
-Next slice: Keycloak OIDC login, roles/permissions, company_id tenancy
-enforcement on every query, then first module adapter.
+Identity add-on: Keycloak OIDC token verification (JWKS), role permissions
+per object, company_id tenancy enforced on every query, /api/me, Keycloak
+compose profile. Still missing: browser OIDC login redirect flow (token is
+pasted for now), realm provisioning as code.
+Next slice: first module adapter (Frappe HR/Horilla HR+payroll rules) or
+browser OIDC login flow, whichever unblocks a real company first.

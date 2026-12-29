@@ -146,10 +146,10 @@ function save(){localStorage.setItem("sme-app-v2",JSON.stringify(db))}
 /* API wiring: same-origin when served by FastAPI; local demo fallback on static hosting */
 let apiOnline=false;
 async function apiFetch(path,opts={}){
- const key=sessionStorage.getItem("sme-api-key");
- const headers={"Content-Type":"application/json",...(key?{"X-API-Key":key}:{}),...(opts.headers||{})};
+ const key=sessionStorage.getItem("sme-api-key"),tok=sessionStorage.getItem("sme-token");
+ const headers={"Content-Type":"application/json",...(key?{"X-API-Key":key}:{}),...(tok?{"Authorization":"Bearer "+tok}:{}),...(opts.headers||{})};
  let r=await fetch(path,{...opts,headers});
- if(r.status===401){const k=prompt("API key required for writes");if(k){sessionStorage.setItem("sme-api-key",k);return apiFetch(path,opts)}}
+ if(r.status===401){const k=prompt("Paste your Keycloak access token, or API key");if(k){sessionStorage.setItem(k.split(".").length===3?"sme-token":"sme-api-key",k.trim());return apiFetch(path,opts)}}
  if(!r.ok)throw new Error(path+" "+r.status);
  return r.json();
 }
@@ -165,10 +165,11 @@ const MAP={
 async function loadFromApi(){
  try{
   const h=await apiFetch("/health"); if(!h.ok)throw 0;
-  await apiFetch("/api/seed",{method:"POST"});
-  for(const k of Object.keys(MAP)){db[k]=(await apiFetch("/api/"+k)).map(MAP[k])}
-  db.audit=(await apiFetch("/api/audit")).map(a=>({at:a.created_at.slice(0,16).replace("T"," "),text:a.action}));
-  apiOnline=true;document.getElementById("apistatus").textContent="Connected to API · records persist in database";
+  const me=await apiFetch("/api/me");
+  try{await apiFetch("/api/seed",{method:"POST"})}catch(e){/* viewer roles cannot seed */}
+  for(const k of Object.keys(MAP)){try{db[k]=(await apiFetch("/api/"+k)).map(MAP[k])}catch(e){db[k]=[]}}
+  try{db.audit=(await apiFetch("/api/audit")).map(a=>({at:a.created_at.slice(0,16).replace("T"," "),text:a.action}))}catch(e){db.audit=[]}
+  apiOnline=true;document.getElementById("apistatus").textContent=`Connected to API · ${me.actor} (${me.roles.join(", ")||"no roles"}) · company ${me.company_id}`;
   render();
  }catch(e){apiOnline=false;document.getElementById("apistatus").textContent="Local demo data · start platform API to persist"}
 }

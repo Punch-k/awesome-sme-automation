@@ -52,3 +52,20 @@ Commit only to this repo. Report one short line per run.
   writes still API-key guarded when SME_API_KEY set; audit event per change.
   Tests: 3 passed incl. idempotency; live uvicorn smoke (health, UI, seed,
   candidates) OK. Next: Keycloak OIDC, roles/permissions, tenancy enforcement.
+
+## 2026-12-28 — Identity add-on: Keycloak OIDC, roles, tenancy
+
+- Audit: Dec 27 slice confirmed on remote (e67ca61). API had one shared
+  API key, open reads, company_id stored but never enforced.
+- Research: Keycloak access tokens are RS256 JWTs; verify signature via
+  realm JWKS ({issuer}/protocol/openid-connect/certs), iss, exp, aud.
+  Roles in realm_access.roles and resource_access.<client>.roles.
+- Build: backend/auth.py (OIDC JWKS mode, dev HS256 mode, API-key
+  admin/viewer, demo), role permissions per object (hr/finance/sales/
+  marketing/ops/viewer), company_id claim required in token modes and
+  enforced on every query, audit actor from token, GET /api/me, UI sends
+  bearer token and shows actor/roles/company, Keycloak compose profile.
+- Audit: Keycloak Apache-2.0 run as separate service, no code reused;
+  PyJWT MIT. Viewer cannot read people/payroll/audit. Tests: 6 new auth
+  tests passed (roles, tenant claim, bad/no token, client roles, modes).
+  Next: first module adapter (Frappe HR/Horilla) or browser OIDC login flow.

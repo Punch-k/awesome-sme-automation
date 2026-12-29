@@ -12,8 +12,13 @@ front-end prototype to check the product shape. It is not the application.
 - **Database:** PostgreSQL. Canonical entities for company, person, candidate,
   employee, customer company, deal, campaign, invoice, inventory item, work
   order, document, approval and audit event. See `db/schema.sql`.
-- **Identity:** Keycloak or authentik behind OIDC in the next slice. The API
-  already carries `company_id` on every record for tenancy and permissions.
+- **Identity:** Keycloak (Apache-2.0, separate service) behind OIDC. The API
+  verifies RS256 access tokens against the realm JWKS, reads roles from
+  `realm_access.roles` / `resource_access.*.roles`, and enforces both role
+  permissions per object and `company_id` tenancy on every query. See
+  `backend/auth.py`. Roles: owner/admin (all), hr (candidates/employees),
+  finance (invoices/payroll/audit), sales, marketing, ops, viewer (read-only,
+  no people/payroll/audit).
 - **Modules:** open-source projects sit behind adapters, never as separate
   user-facing silos. Recruiting, HR, payroll, marketing, CRM, finance,
   operations, documents and reporting all read and write core records.
@@ -53,11 +58,26 @@ Candidate selection to payroll, plus deal to invoice:
 5. Create deal, mark won, invoice is created.
 6. Mark invoice paid, finance summary updates.
 
+## Identity setup (Keycloak)
+
+```bash
+cd platform
+docker compose --profile identity up   # Keycloak on :8080, admin/admin dev only
+```
+
+In Keycloak: create realm `sme`, realm roles above, users, and a user
+attribute / protocol mapper emitting integer `company_id` in the access
+token. Then run the API with
+`SME_OIDC_ISSUER=http://localhost:8080/realms/sme` (public HTTPS hostname in
+production; the token `iss` must match exactly) and optionally
+`SME_OIDC_AUDIENCE`. Without OIDC env, `SME_API_KEY` gives admin/viewer
+modes and no env is local demo admin — never deploy demo mode.
+`GET /api/me` shows the resolved actor, roles and company.
+
 ## Next slices
 
-1. Identity, tenancy, roles and permissions.
-2. Frappe HR / Horilla adapter for HR and payroll rules.
-3. Twenty CRM, Mautic/listmonk, Matomo adapters for sales and marketing.
-4. Paperless-ngx and DocuSeal adapters for documents and signing.
-5. Accounting journal, period close and accountant export.
-6. Deployment, backups, restore drills, monitoring and security checks.
+1. Frappe HR / Horilla adapter for HR and payroll rules.
+2. Twenty CRM, Mautic/listmonk, Matomo adapters for sales and marketing.
+3. Paperless-ngx and DocuSeal adapters for documents and signing.
+4. Accounting journal, period close and accountant export.
+5. Deployment, backups, restore drills, monitoring and security checks.

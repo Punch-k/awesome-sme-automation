@@ -23,5 +23,18 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  # Identity add-on (Keycloak, Apache-2.0, separate service, no code reused).
+  # Opt-in: docker compose --profile identity up
+  # Then set on api: SME_OIDC_ISSUER=http://localhost:8080/realms/sme
+  # (issuer in tokens must match; use your public HTTPS hostname in prod).
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    profiles: ["identity"]
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+    ports:
+      - "8080:8080"
 volumes:
   sme-db:
