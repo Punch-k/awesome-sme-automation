@@ -71,3 +71,23 @@ def test_api_key_and_demo_modes(monkeypatch):
         auth.get_principal(x_api_key="wrong")
     monkeypatch.delenv("SME_API_KEY")
     assert auth.get_principal().mode == "demo"
+
+
+def test_public_config_oidc_has_no_secret(monkeypatch):
+    monkeypatch.setenv("SME_OIDC_ISSUER", "https://sso.example.com/realms/sme/")
+    monkeypatch.setenv("SME_OIDC_CLIENT_ID", "sme-web")
+    cfg = auth.public_config()
+    assert cfg["mode"] == "oidc" and cfg["client_id"] == "sme-web"
+    assert cfg["authorization_endpoint"].endswith("/protocol/openid-connect/auth")
+    assert cfg["token_endpoint"].endswith("/protocol/openid-connect/token")
+    assert cfg["end_session_endpoint"].endswith("/protocol/openid-connect/logout")
+    assert not any("secret" in k or "key" in k for k in cfg)
+
+
+def test_public_config_without_oidc(monkeypatch):
+    monkeypatch.delenv("SME_OIDC_ISSUER", raising=False)
+    monkeypatch.delenv("SME_API_KEY", raising=False)
+    assert auth.public_config()["mode"] == "demo"
+    monkeypatch.setenv("SME_API_KEY", "k")
+    cfg = auth.public_config()
+    assert cfg["mode"] == "api-key" and cfg["authorization_endpoint"] is None

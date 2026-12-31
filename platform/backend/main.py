@@ -118,6 +118,12 @@ def me(authorization: str | None = Header(default=None),
             "company_id": p.company_id, "auth_mode": p.mode}
 
 
+@app.get("/api/auth/config")
+def auth_config():
+    """Public browser-login settings (PKCE public client, no secrets)."""
+    return authmod.public_config()
+
+
 @app.get("/api/audit")
 def audit_log(authorization: str | None = Header(default=None),
               x_api_key: str | None = Header(default=None)):

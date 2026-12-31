@@ -43,3 +43,10 @@ def test_idempotent_hire_and_win_and_status_patch():
     assert patched.json()["status"] == "Paid"
     assert client.get("/api/widgets").status_code == 404
     assert client.post("/api/payroll/approve").json()["status"] == "Approved"
+
+
+def test_auth_config_endpoint_is_public():
+    r = client.get("/api/auth/config")
+    assert r.status_code == 200
+    assert r.json()["mode"] in {"oidc", "api-key", "demo"}
+    assert "secret" not in r.text.lower()

@@ -1,0 +1,102 @@
+{
+    "accessTokenLifespan": 900,
+    "bruteForceProtected": true,
+    "clients": [
+        {
+            "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "http://localhost:8000/*"
+            },
+            "bearerOnly": false,
+            "clientId": "sme-web",
+            "directAccessGrantsEnabled": false,
+            "enabled": true,
+            "frontchannelLogout": true,
+            "implicitFlowEnabled": false,
+            "name": "SME Automation web app",
+            "protocol": "openid-connect",
+            "protocolMappers": [
+                {
+                    "config": {
+                        "access.token.claim": "true",
+                        "claim.name": "company_id",
+                        "id.token.claim": "true",
+                        "jsonType.label": "long",
+                        "multivalued": "false",
+                        "user.attribute": "company_id",
+                        "userinfo.token.claim": "true"
+                    },
+                    "consentRequired": false,
+                    "name": "company_id",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-usermodel-attribute-mapper"
+                }
+            ],
+            "publicClient": true,
+            "redirectUris": [
+                "http://localhost:8000/*"
+            ],
+            "serviceAccountsEnabled": false,
+            "standardFlowEnabled": true,
+            "webOrigins": [
+                "http://localhost:8000"
+            ]
+        }
+    ],
+    "defaultRole": {
+        "composite": true,
+        "composites": {
+            "realm": [
+                "viewer"
+            ]
+        },
+        "description": "Default role for new users: read-only until an admin assigns more",
+        "name": "default-roles-sme"
+    },
+    "displayName": "SME Automation",
+    "duplicateEmailsAllowed": false,
+    "editUsernameAllowed": false,
+    "enabled": true,
+    "loginWithEmailAllowed": true,
+    "realm": "sme",
+    "registrationAllowed": false,
+    "resetPasswordAllowed": true,
+    "roles": {
+        "realm": [
+            {
+                "description": "Company owner: full access",
+                "name": "owner"
+            },
+            {
+                "description": "Administrator: full access",
+                "name": "admin"
+            },
+            {
+                "description": "Candidates, employees, onboarding work",
+                "name": "hr"
+            },
+            {
+                "description": "Invoices, payroll, audit read",
+                "name": "finance"
+            },
+            {
+                "description": "Companies, deals, campaigns",
+                "name": "sales"
+            },
+            {
+                "description": "Campaigns",
+                "name": "marketing"
+            },
+            {
+                "description": "Inventory and operations work",
+                "name": "ops"
+            },
+            {
+                "description": "Read-only, no people/payroll/audit",
+                "name": "viewer"
+            }
+        ]
+    },
+    "ssoSessionIdleTimeout": 1800,
+    "ssoSessionMaxLifespan": 36000
+}

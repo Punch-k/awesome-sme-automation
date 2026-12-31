@@ -15,6 +15,10 @@ Modes, in priority order:
 
 No code is reused from Keycloak (Apache-2.0, run as a separate service);
 PyJWT (MIT) verifies tokens.
+
+Browser login uses Authorization Code + PKCE (S256) as a public client:
+no client secret ever reaches the browser (RFC 7636; Keycloak standard
+flow). public_config() exposes only the public endpoints the UI needs.
 """
 import os
 from dataclasses import dataclass, field
@@ -134,3 +138,20 @@ def get_principal(authorization=None, x_api_key=None):
             raise AuthError(401, "invalid API key")
         return Principal(actor="owner", roles={"admin"}, mode="api-key")
     return Principal(actor="owner", roles={"admin"}, mode="demo")
+
+
+def public_config():
+    """Public OIDC settings for the browser login flow. Never secrets."""
+    issuer = os.environ.get("SME_OIDC_ISSUER")
+    if not issuer:
+        mode = "api-key" if os.environ.get("SME_API_KEY") else "demo"
+        return {"mode": mode, "issuer": None, "client_id": None,
+                "authorization_endpoint": None, "token_endpoint": None,
+                "end_session_endpoint": None, "scope": None}
+    base = issuer.rstrip("/") + "/protocol/openid-connect"
+    return {"mode": "oidc", "issuer": issuer,
+            "client_id": os.environ.get("SME_OIDC_CLIENT_ID", "sme-web"),
+            "authorization_endpoint": base + "/auth",
+            "token_endpoint": base + "/token",
+            "end_session_endpoint": base + "/logout",
+            "scope": os.environ.get("SME_OIDC_SCOPE", "openid profile email")}

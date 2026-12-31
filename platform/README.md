@@ -65,14 +65,29 @@ cd platform
 docker compose --profile identity up   # Keycloak on :8080, admin/admin dev only
 ```
 
-In Keycloak: create realm `sme`, realm roles above, users, and a user
-attribute / protocol mapper emitting integer `company_id` in the access
-token. Then run the API with
+The realm is provisioned as code: `identity/sme-realm.json` is mounted to
+Keycloak's import directory and imported on first start (`--import-realm`;
+skipped if the realm already exists). It creates realm `sme`, the roles
+above (new users default to viewer), the public `sme-web` PKCE client, and
+the `company_id` user-attribute mapper. An admin still creates each user,
+sets their integer `company_id` attribute (enable unmanaged attributes or
+add `company_id` to the user profile if the field is hidden), and assigns
+roles beyond viewer. For production, edit the client's redirect/web origins
+to your HTTPS origin before first start. Then run the API with
 `SME_OIDC_ISSUER=http://localhost:8080/realms/sme` (public HTTPS hostname in
 production; the token `iss` must match exactly) and optionally
 `SME_OIDC_AUDIENCE`. Without OIDC env, `SME_API_KEY` gives admin/viewer
 modes and no env is local demo admin — never deploy demo mode.
 `GET /api/me` shows the resolved actor, roles and company.
+
+Browser sign-in is built in (Authorization Code + PKCE S256, public client,
+no secret in the browser). Create a Keycloak client `sme-web` (override with
+`SME_OIDC_CLIENT_ID`): client authentication OFF, standard flow ON, implicit
+and direct-access grants OFF, PKCE method S256 required, valid redirect URI
+and post-logout redirect URI set to the app origin (e.g.
+`http://localhost:8000/`), web origin the same. The UI then shows Sign in /
+Sign out, refreshes expired access tokens, and `GET /api/auth/config` serves
+the public endpoints it uses.
 
 ## Next slices
 

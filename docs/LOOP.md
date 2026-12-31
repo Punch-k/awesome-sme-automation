@@ -69,3 +69,42 @@ Commit only to this repo. Report one short line per run.
   PyJWT MIT. Viewer cannot read people/payroll/audit. Tests: 6 new auth
   tests passed (roles, tenant claim, bad/no token, client roles, modes).
   Next: first module adapter (Frappe HR/Horilla) or browser OIDC login flow.
+
+## 2026-12-29 — Browser sign-in add-on: OIDC Authorization Code + PKCE
+
+- Audit: identity slice confirmed on remote (efe3f8a). Users still had to
+  paste an access token into a prompt; no sign-in, refresh or sign-out.
+- Research: Authorization Code + PKCE (S256) is the standard browser flow
+  for a public client (RFC 7636); no client secret in the browser, state
+  guards the callback, nonce binds the ID token. Keycloak standard flow.
+- Build: GET /api/auth/config (public endpoints only, SME_OIDC_CLIENT_ID
+  default sme-web); UI Sign in/out button, PKCE redirect, callback state +
+  nonce checks, code exchange, refresh-token retry on 401, RP-initiated
+  logout. Tokens in sessionStorage only; API still verifies every token.
+- Audit: own code only, no new dependency or reused code (Keycloak
+  Apache-2.0 separate service). Config endpoint exposes no secret/key.
+  Keycloak client must be public, standard flow on, PKCE S256 required,
+  exact redirect URI registered (see platform/README.md).
+  Next: first module adapter (Frappe HR/Horilla) or realm provisioning
+  as code so a company can stand identity up in one command.
+
+## 2026-12-30 — Realm provisioning add-on: identity as code
+
+- Audit: Dec 29 browser sign-in slice was built/tested locally but not yet
+  on the remote (head efe3f8a); it ships in this same commit. Sign-in still
+  needed manual Keycloak clicking: realm, roles, client, company_id mapper.
+- Research: Keycloak imports realm JSON at startup with --import-realm from
+  data/import (file named <realm>-realm.json); import is skipped if the
+  realm already exists, and env placeholders are supported. Primary source:
+  Keycloak/Red Hat server configuration guide, import/export chapter.
+- Build: platform/identity/sme-realm.json (realm sme, owner/admin/hr/
+  finance/sales/marketing/ops/viewer roles, viewer default, registration
+  off, brute-force protection, public sme-web client with standard flow +
+  PKCE S256 only, company_id user-attribute mapper into the access token);
+  compose mounts it read-only to /opt/keycloak/data/import and starts
+  Keycloak with --import-realm. One command now stands identity up.
+- Audit: own config only, no code reused (Keycloak Apache-2.0 separate
+  service); no client secret, no implicit/direct grants, new users are
+  read-only. Contract tests tie realm roles/mapper/client to auth.py.
+  Live Keycloak import not run (no Docker in the build environment).
+  Next: first module adapter (Frappe HR/Horilla).
